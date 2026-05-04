@@ -130,11 +130,10 @@ function getColorExpr() {
             '#ef4444', 0.4, '#f59e0b', 0.7, '#22c55e',
         ];
     }
-    return [
-        'match', ['get', 'tier1'],
-        ...Object.entries(TAXONOMY).flatMap(([k, v]) => [k, v.color]),
-        '#888888',
-    ];
+    const pairs = Object.entries(TAXONOMY).flatMap(([k, v]) => [k, v.color]);
+    // match requires at least one input-output pair; fall back to literal if empty
+    if (pairs.length === 0) return '#4ecdc4';
+    return ['match', ['get', 'tier1'], ...pairs, '#888888'];
 }
 
 function getPaint() {
@@ -529,7 +528,7 @@ function esc(s) {
 // ── Bootstrap ─────────────────────────────────────────────────
 const mapReady = new Promise(r => map.once('load', r));
 
-const taxonomyReady = fetch('/taxonomy.json')
+const taxonomyReady = fetch('taxonomy.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
         for (const [t1, info] of Object.entries(data.taxonomy))

@@ -1,0 +1,1563 @@
+{
+  "australia": {
+    "region": "australia",
+    "totals": {
+      "total": 1735980,
+      "osm_only": 320149,
+      "overture_only": 1364195,
+      "conflated": 51636,
+      "pct_osm": 18.44,
+      "pct_overture": 78.58,
+      "pct_conflated": 2.97
+    },
+    "categories": [
+      {
+        "tier1": "Retail",
+        "total": 247953,
+        "osm_only": 27720,
+        "overture_only": 210667,
+        "conflated": 9566,
+        "pct_osm": 11.18,
+        "pct_overture": 84.96,
+        "pct_conflated": 3.86
+      },
+      {
+        "tier1": "Healthcare",
+        "total": 123131,
+        "osm_only": 4411,
+        "overture_only": 113920,
+        "conflated": 4800,
+        "pct_osm": 3.58,
+        "pct_overture": 92.52,
+        "pct_conflated": 3.9
+      },
+      {
+        "tier1": "Services",
+        "total": 112585,
+        "osm_only": 7030,
+        "overture_only": 102587,
+        "conflated": 2968,
+        "pct_osm": 6.24,
+        "pct_overture": 91.12,
+        "pct_conflated": 2.64
+      },
+      {
+        "tier1": "Community",
+        "total": 69388,
+        "osm_only": 16993,
+        "overture_only": 51066,
+        "conflated": 1329,
+        "pct_osm": 24.49,
+        "pct_overture": 73.59,
+        "pct_conflated": 1.92
+      },
+      {
+        "tier1": "Finance",
+        "total": 46585,
+        "osm_only": 3266,
+        "overture_only": 41526,
+        "conflated": 1793,
+        "pct_osm": 7.01,
+        "pct_overture": 89.14,
+        "pct_conflated": 3.85
+      },
+      {
+        "tier1": "Transportation",
+        "total": 140763,
+        "osm_only": 114743,
+        "overture_only": 23416,
+        "conflated": 2604,
+        "pct_osm": 81.52,
+        "pct_overture": 16.64,
+        "pct_conflated": 1.85
+      },
+      {
+        "tier1": "Infrastructure",
+        "total": 69772,
+        "osm_only": 8615,
+        "overture_only": 59891,
+        "conflated": 1266,
+        "pct_osm": 12.35,
+        "pct_overture": 85.84,
+        "pct_conflated": 1.81
+      },
+      {
+        "tier1": "Education",
+        "total": 59460,
+        "osm_only": 2506,
+        "overture_only": 55948,
+        "conflated": 1006,
+        "pct_osm": 4.21,
+        "pct_overture": 94.09,
+        "pct_conflated": 1.69
+      },
+      {
+        "tier1": "Government",
+        "total": 28637,
+        "osm_only": 2980,
+        "overture_only": 22862,
+        "conflated": 2795,
+        "pct_osm": 10.41,
+        "pct_overture": 79.83,
+        "pct_conflated": 9.76
+      },
+      {
+        "tier1": "Accommodation",
+        "total": 51199,
+        "osm_only": 8477,
+        "overture_only": 40697,
+        "conflated": 2025,
+        "pct_osm": 16.56,
+        "pct_overture": 79.49,
+        "pct_conflated": 3.96
+      },
+      {
+        "tier1": "Entertainment",
+        "total": 15071,
+        "osm_only": 791,
+        "overture_only": 14007,
+        "conflated": 273,
+        "pct_osm": 5.25,
+        "pct_overture": 92.94,
+        "pct_conflated": 1.81
+      },
+      {
+        "tier1": "Food & Beverage",
+        "total": 179248,
+        "osm_only": 28814,
+        "overture_only": 134316,
+        "conflated": 16118,
+        "pct_osm": 16.07,
+        "pct_overture": 74.93,
+        "pct_conflated": 8.99
+      },
+      {
+        "tier1": "Parks & Nature",
+        "total": 98149,
+        "osm_only": 30889,
+        "overture_only": 66331,
+        "conflated": 929,
+        "pct_osm": 31.47,
+        "pct_overture": 67.58,
+        "pct_conflated": 0.95
+      },
+      {
+        "tier1": "Other / Uncategorized",
+        "total": 101953,
+        "osm_only": 35052,
+        "overture_only": 66815,
+        "conflated": 86,
+        "pct_osm": 34.38,
+        "pct_overture": 65.54,
+        "pct_conflated": 0.08
+      },
+      {
+        "tier1": "Professional & Business",
+        "total": 266654,
+        "osm_only": 3641,
+        "overture_only": 260820,
+        "conflated": 2193,
+        "pct_osm": 1.37,
+        "pct_overture": 97.81,
+        "pct_conflated": 0.82
+      },
+      {
+        "tier1": "Culture & History",
+        "total": 33995,
+        "osm_only": 5802,
+        "overture_only": 27543,
+        "conflated": 650,
+        "pct_osm": 17.07,
+        "pct_overture": 81.02,
+        "pct_conflated": 1.91
+      },
+      {
+        "tier1": "Sports & Fitness",
+        "total": 67427,
+        "osm_only": 3188,
+        "overture_only": 63047,
+        "conflated": 1192,
+        "pct_osm": 4.73,
+        "pct_overture": 93.5,
+        "pct_conflated": 1.77
+      },
+      {
+        "tier1": "Tourism & Recreation",
+        "total": 24010,
+        "osm_only": 15231,
+        "overture_only": 8736,
+        "conflated": 43,
+        "pct_osm": 63.44,
+        "pct_overture": 36.38,
+        "pct_conflated": 0.18
+      }
+    ],
+    "match_signals": {
+      "n_conflated": 51636,
+      "web_match": 21.99,
+      "phone_match": 12.82,
+      "st_match": 2.95,
+      "house_match": 0.0,
+      "pc_match": 20.45,
+      "wiki_match": 93.13,
+      "cuisine_match": 42.54
+    },
+    "confidence": {
+      "n": 51636,
+      "mean": 0.7113,
+      "median": 0.713,
+      "p10": 0.641,
+      "p25": 0.67,
+      "p75": 0.751,
+      "p90": 0.794,
+      "min": 0.335,
+      "max": 0.926,
+      "pct_high": 8.69,
+      "pct_med": 90.9,
+      "pct_low": 0.4
+    },
+    "geom_types": {
+      "node": 358157,
+      "way": 13628
+    }
+  },
+  "canada": {
+    "region": "canada",
+    "totals": {
+      "total": 5565256,
+      "osm_only": 451872,
+      "overture_only": 5037979,
+      "conflated": 75405,
+      "pct_osm": 8.12,
+      "pct_overture": 90.53,
+      "pct_conflated": 1.35
+    },
+    "categories": [
+      {
+        "tier1": "Retail",
+        "total": 767839,
+        "osm_only": 51274,
+        "overture_only": 701271,
+        "conflated": 15294,
+        "pct_osm": 6.68,
+        "pct_overture": 91.33,
+        "pct_conflated": 1.99
+      },
+      {
+        "tier1": "Healthcare",
+        "total": 500005,
+        "osm_only": 8805,
+        "overture_only": 482101,
+        "conflated": 9099,
+        "pct_osm": 1.76,
+        "pct_overture": 96.42,
+        "pct_conflated": 1.82
+      },
+      {
+        "tier1": "Services",
+        "total": 408655,
+        "osm_only": 18336,
+        "overture_only": 384428,
+        "conflated": 5891,
+        "pct_osm": 4.49,
+        "pct_overture": 94.07,
+        "pct_conflated": 1.44
+      },
+      {
+        "tier1": "Community",
+        "total": 280090,
+        "osm_only": 21934,
+        "overture_only": 256923,
+        "conflated": 1233,
+        "pct_osm": 7.83,
+        "pct_overture": 91.73,
+        "pct_conflated": 0.44
+      },
+      {
+        "tier1": "Finance",
+        "total": 281795,
+        "osm_only": 6636,
+        "overture_only": 272229,
+        "conflated": 2930,
+        "pct_osm": 2.35,
+        "pct_overture": 96.61,
+        "pct_conflated": 1.04
+      },
+      {
+        "tier1": "Transportation",
+        "total": 237501,
+        "osm_only": 123527,
+        "overture_only": 108576,
+        "conflated": 5398,
+        "pct_osm": 52.01,
+        "pct_overture": 45.72,
+        "pct_conflated": 2.27
+      },
+      {
+        "tier1": "Infrastructure",
+        "total": 214118,
+        "osm_only": 7063,
+        "overture_only": 205520,
+        "conflated": 1535,
+        "pct_osm": 3.3,
+        "pct_overture": 95.98,
+        "pct_conflated": 0.72
+      },
+      {
+        "tier1": "Education",
+        "total": 199685,
+        "osm_only": 5167,
+        "overture_only": 193289,
+        "conflated": 1229,
+        "pct_osm": 2.59,
+        "pct_overture": 96.8,
+        "pct_conflated": 0.62
+      },
+      {
+        "tier1": "Government",
+        "total": 109182,
+        "osm_only": 18032,
+        "overture_only": 89824,
+        "conflated": 1326,
+        "pct_osm": 16.52,
+        "pct_overture": 82.27,
+        "pct_conflated": 1.21
+      },
+      {
+        "tier1": "Accommodation",
+        "total": 123970,
+        "osm_only": 8202,
+        "overture_only": 114292,
+        "conflated": 1476,
+        "pct_osm": 6.62,
+        "pct_overture": 92.19,
+        "pct_conflated": 1.19
+      },
+      {
+        "tier1": "Entertainment",
+        "total": 44703,
+        "osm_only": 1242,
+        "overture_only": 43016,
+        "conflated": 445,
+        "pct_osm": 2.78,
+        "pct_overture": 96.23,
+        "pct_conflated": 1.0
+      },
+      {
+        "tier1": "Food & Beverage",
+        "total": 545836,
+        "osm_only": 40283,
+        "overture_only": 481599,
+        "conflated": 23954,
+        "pct_osm": 7.38,
+        "pct_overture": 88.23,
+        "pct_conflated": 4.39
+      },
+      {
+        "tier1": "Parks & Nature",
+        "total": 306009,
+        "osm_only": 50175,
+        "overture_only": 254460,
+        "conflated": 1374,
+        "pct_osm": 16.4,
+        "pct_overture": 83.15,
+        "pct_conflated": 0.45
+      },
+      {
+        "tier1": "Other / Uncategorized",
+        "total": 275709,
+        "osm_only": 54974,
+        "overture_only": 220653,
+        "conflated": 82,
+        "pct_osm": 19.94,
+        "pct_overture": 80.03,
+        "pct_conflated": 0.03
+      },
+      {
+        "tier1": "Professional & Business",
+        "total": 942224,
+        "osm_only": 6243,
+        "overture_only": 933908,
+        "conflated": 2073,
+        "pct_osm": 0.66,
+        "pct_overture": 99.12,
+        "pct_conflated": 0.22
+      },
+      {
+        "tier1": "Culture & History",
+        "total": 132872,
+        "osm_only": 9985,
+        "overture_only": 122184,
+        "conflated": 703,
+        "pct_osm": 7.51,
+        "pct_overture": 91.96,
+        "pct_conflated": 0.53
+      },
+      {
+        "tier1": "Sports & Fitness",
+        "total": 158493,
+        "osm_only": 6794,
+        "overture_only": 150381,
+        "conflated": 1318,
+        "pct_osm": 4.29,
+        "pct_overture": 94.88,
+        "pct_conflated": 0.83
+      },
+      {
+        "tier1": "Tourism & Recreation",
+        "total": 36570,
+        "osm_only": 13200,
+        "overture_only": 23325,
+        "conflated": 45,
+        "pct_osm": 36.1,
+        "pct_overture": 63.78,
+        "pct_conflated": 0.12
+      }
+    ],
+    "match_signals": {
+      "n_conflated": 75405,
+      "web_match": 15.1,
+      "phone_match": 19.65,
+      "st_match": 1.66,
+      "house_match": 0.0,
+      "pc_match": 20.42,
+      "wiki_match": 95.33,
+      "cuisine_match": 39.96
+    },
+    "confidence": {
+      "n": 75405,
+      "mean": 0.7192,
+      "median": 0.717,
+      "p10": 0.654,
+      "p25": 0.678,
+      "p75": 0.756,
+      "p90": 0.805,
+      "min": 0.371,
+      "max": 0.938,
+      "pct_high": 11.15,
+      "pct_med": 88.7,
+      "pct_low": 0.15
+    },
+    "geom_types": {
+      "node": 500607,
+      "way": 26670
+    }
+  },
+  "germany": {
+    "region": "germany",
+    "totals": {
+      "total": 6763796,
+      "osm_only": 2420344,
+      "overture_only": 4129920,
+      "conflated": 213532,
+      "pct_osm": 35.78,
+      "pct_overture": 61.06,
+      "pct_conflated": 3.16
+    },
+    "categories": [
+      {
+        "tier1": "Retail",
+        "total": 865105,
+        "osm_only": 188928,
+        "overture_only": 639628,
+        "conflated": 36549,
+        "pct_osm": 21.84,
+        "pct_overture": 73.94,
+        "pct_conflated": 4.22
+      },
+      {
+        "tier1": "Healthcare",
+        "total": 431188,
+        "osm_only": 67041,
+        "overture_only": 335835,
+        "conflated": 28312,
+        "pct_osm": 15.55,
+        "pct_overture": 77.89,
+        "pct_conflated": 6.57
+      },
+      {
+        "tier1": "Services",
+        "total": 395786,
+        "osm_only": 93456,
+        "overture_only": 282759,
+        "conflated": 19571,
+        "pct_osm": 23.61,
+        "pct_overture": 71.44,
+        "pct_conflated": 4.94
+      },
+      {
+        "tier1": "Community",
+        "total": 299168,
+        "osm_only": 135418,
+        "overture_only": 162116,
+        "conflated": 1634,
+        "pct_osm": 45.26,
+        "pct_overture": 54.19,
+        "pct_conflated": 0.55
+      },
+      {
+        "tier1": "Finance",
+        "total": 205414,
+        "osm_only": 25485,
+        "overture_only": 167583,
+        "conflated": 12346,
+        "pct_osm": 12.41,
+        "pct_overture": 81.58,
+        "pct_conflated": 6.01
+      },
+      {
+        "tier1": "Transportation",
+        "total": 866397,
+        "osm_only": 744026,
+        "overture_only": 113230,
+        "conflated": 9141,
+        "pct_osm": 85.88,
+        "pct_overture": 13.07,
+        "pct_conflated": 1.06
+      },
+      {
+        "tier1": "Infrastructure",
+        "total": 277190,
+        "osm_only": 86170,
+        "overture_only": 187307,
+        "conflated": 3713,
+        "pct_osm": 31.09,
+        "pct_overture": 67.57,
+        "pct_conflated": 1.34
+      },
+      {
+        "tier1": "Education",
+        "total": 210234,
+        "osm_only": 34541,
+        "overture_only": 168670,
+        "conflated": 7023,
+        "pct_osm": 16.43,
+        "pct_overture": 80.23,
+        "pct_conflated": 3.34
+      },
+      {
+        "tier1": "Government",
+        "total": 110731,
+        "osm_only": 39028,
+        "overture_only": 68028,
+        "conflated": 3675,
+        "pct_osm": 35.25,
+        "pct_overture": 61.44,
+        "pct_conflated": 3.32
+      },
+      {
+        "tier1": "Accommodation",
+        "total": 156443,
+        "osm_only": 26472,
+        "overture_only": 123414,
+        "conflated": 6557,
+        "pct_osm": 16.92,
+        "pct_overture": 78.89,
+        "pct_conflated": 4.19
+      },
+      {
+        "tier1": "Entertainment",
+        "total": 55251,
+        "osm_only": 8191,
+        "overture_only": 45129,
+        "conflated": 1931,
+        "pct_osm": 14.83,
+        "pct_overture": 81.68,
+        "pct_conflated": 3.49
+      },
+      {
+        "tier1": "Food & Beverage",
+        "total": 612041,
+        "osm_only": 167071,
+        "overture_only": 380124,
+        "conflated": 64846,
+        "pct_osm": 27.3,
+        "pct_overture": 62.11,
+        "pct_conflated": 10.6
+      },
+      {
+        "tier1": "Parks & Nature",
+        "total": 151697,
+        "osm_only": 74458,
+        "overture_only": 75659,
+        "conflated": 1580,
+        "pct_osm": 49.08,
+        "pct_overture": 49.88,
+        "pct_conflated": 1.04
+      },
+      {
+        "tier1": "Other / Uncategorized",
+        "total": 590136,
+        "osm_only": 353925,
+        "overture_only": 235864,
+        "conflated": 347,
+        "pct_osm": 59.97,
+        "pct_overture": 39.97,
+        "pct_conflated": 0.06
+      },
+      {
+        "tier1": "Professional & Business",
+        "total": 936168,
+        "osm_only": 48325,
+        "overture_only": 878244,
+        "conflated": 9599,
+        "pct_osm": 5.16,
+        "pct_overture": 93.81,
+        "pct_conflated": 1.03
+      },
+      {
+        "tier1": "Culture & History",
+        "total": 199480,
+        "osm_only": 114580,
+        "overture_only": 81693,
+        "conflated": 3207,
+        "pct_osm": 57.44,
+        "pct_overture": 40.95,
+        "pct_conflated": 1.61
+      },
+      {
+        "tier1": "Sports & Fitness",
+        "total": 186323,
+        "osm_only": 19350,
+        "overture_only": 163650,
+        "conflated": 3323,
+        "pct_osm": 10.39,
+        "pct_overture": 87.83,
+        "pct_conflated": 1.78
+      },
+      {
+        "tier1": "Tourism & Recreation",
+        "total": 215044,
+        "osm_only": 193879,
+        "overture_only": 20987,
+        "conflated": 178,
+        "pct_osm": 90.16,
+        "pct_overture": 9.76,
+        "pct_conflated": 0.08
+      }
+    ],
+    "match_signals": {
+      "n_conflated": 213532,
+      "web_match": 21.63,
+      "phone_match": 28.53,
+      "st_match": 1.04,
+      "house_match": 0.0,
+      "pc_match": 58.94,
+      "wiki_match": 94.54,
+      "cuisine_match": 45.74
+    },
+    "confidence": {
+      "n": 213532,
+      "mean": 0.7458,
+      "median": 0.748,
+      "p10": 0.658,
+      "p25": 0.704,
+      "p75": 0.794,
+      "p90": 0.833,
+      "min": 0.341,
+      "max": 0.938,
+      "pct_high": 22.62,
+      "pct_med": 77.23,
+      "pct_low": 0.15
+    },
+    "geom_types": {
+      "node": 2563814,
+      "way": 70062
+    }
+  },
+  "netherlands": {
+    "region": "netherlands",
+    "totals": {
+      "total": 1782538,
+      "osm_only": 280707,
+      "overture_only": 1451063,
+      "conflated": 50768,
+      "pct_osm": 15.75,
+      "pct_overture": 81.4,
+      "pct_conflated": 2.85
+    },
+    "categories": [
+      {
+        "tier1": "Retail",
+        "total": 298964,
+        "osm_only": 41123,
+        "overture_only": 242874,
+        "conflated": 14967,
+        "pct_osm": 13.76,
+        "pct_overture": 81.24,
+        "pct_conflated": 5.01
+      },
+      {
+        "tier1": "Healthcare",
+        "total": 128653,
+        "osm_only": 6039,
+        "overture_only": 117076,
+        "conflated": 5538,
+        "pct_osm": 4.69,
+        "pct_overture": 91.0,
+        "pct_conflated": 4.3
+      },
+      {
+        "tier1": "Services",
+        "total": 141181,
+        "osm_only": 20340,
+        "overture_only": 118095,
+        "conflated": 2746,
+        "pct_osm": 14.41,
+        "pct_overture": 83.65,
+        "pct_conflated": 1.95
+      },
+      {
+        "tier1": "Community",
+        "total": 75848,
+        "osm_only": 17316,
+        "overture_only": 57930,
+        "conflated": 602,
+        "pct_osm": 22.83,
+        "pct_overture": 76.38,
+        "pct_conflated": 0.79
+      },
+      {
+        "tier1": "Finance",
+        "total": 45102,
+        "osm_only": 5778,
+        "overture_only": 38900,
+        "conflated": 424,
+        "pct_osm": 12.81,
+        "pct_overture": 86.25,
+        "pct_conflated": 0.94
+      },
+      {
+        "tier1": "Transportation",
+        "total": 120512,
+        "osm_only": 77076,
+        "overture_only": 39892,
+        "conflated": 3544,
+        "pct_osm": 63.96,
+        "pct_overture": 33.1,
+        "pct_conflated": 2.94
+      },
+      {
+        "tier1": "Infrastructure",
+        "total": 69365,
+        "osm_only": 5619,
+        "overture_only": 62529,
+        "conflated": 1217,
+        "pct_osm": 8.1,
+        "pct_overture": 90.14,
+        "pct_conflated": 1.75
+      },
+      {
+        "tier1": "Education",
+        "total": 73499,
+        "osm_only": 6271,
+        "overture_only": 65679,
+        "conflated": 1549,
+        "pct_osm": 8.53,
+        "pct_overture": 89.36,
+        "pct_conflated": 2.11
+      },
+      {
+        "tier1": "Government",
+        "total": 20367,
+        "osm_only": 2486,
+        "overture_only": 16941,
+        "conflated": 940,
+        "pct_osm": 12.21,
+        "pct_overture": 83.18,
+        "pct_conflated": 4.62
+      },
+      {
+        "tier1": "Accommodation",
+        "total": 37041,
+        "osm_only": 4559,
+        "overture_only": 30869,
+        "conflated": 1613,
+        "pct_osm": 12.31,
+        "pct_overture": 83.34,
+        "pct_conflated": 4.35
+      },
+      {
+        "tier1": "Entertainment",
+        "total": 19550,
+        "osm_only": 1326,
+        "overture_only": 17708,
+        "conflated": 516,
+        "pct_osm": 6.78,
+        "pct_overture": 90.58,
+        "pct_conflated": 2.64
+      },
+      {
+        "tier1": "Food & Beverage",
+        "total": 190826,
+        "osm_only": 30505,
+        "overture_only": 146875,
+        "conflated": 13446,
+        "pct_osm": 15.99,
+        "pct_overture": 76.97,
+        "pct_conflated": 7.05
+      },
+      {
+        "tier1": "Parks & Nature",
+        "total": 33469,
+        "osm_only": 2067,
+        "overture_only": 31338,
+        "conflated": 64,
+        "pct_osm": 6.18,
+        "pct_overture": 93.63,
+        "pct_conflated": 0.19
+      },
+      {
+        "tier1": "Other / Uncategorized",
+        "total": 89776,
+        "osm_only": 29064,
+        "overture_only": 60676,
+        "conflated": 36,
+        "pct_osm": 32.37,
+        "pct_overture": 67.59,
+        "pct_conflated": 0.04
+      },
+      {
+        "tier1": "Professional & Business",
+        "total": 302798,
+        "osm_only": 4736,
+        "overture_only": 296572,
+        "conflated": 1490,
+        "pct_osm": 1.56,
+        "pct_overture": 97.94,
+        "pct_conflated": 0.49
+      },
+      {
+        "tier1": "Culture & History",
+        "total": 37021,
+        "osm_only": 5251,
+        "overture_only": 30927,
+        "conflated": 843,
+        "pct_osm": 14.18,
+        "pct_overture": 83.54,
+        "pct_conflated": 2.28
+      },
+      {
+        "tier1": "Sports & Fitness",
+        "total": 74198,
+        "osm_only": 5238,
+        "overture_only": 67780,
+        "conflated": 1180,
+        "pct_osm": 7.06,
+        "pct_overture": 91.35,
+        "pct_conflated": 1.59
+      },
+      {
+        "tier1": "Tourism & Recreation",
+        "total": 24368,
+        "osm_only": 15913,
+        "overture_only": 8402,
+        "conflated": 53,
+        "pct_osm": 65.3,
+        "pct_overture": 34.48,
+        "pct_conflated": 0.22
+      }
+    ],
+    "match_signals": {
+      "n_conflated": 50768,
+      "web_match": 14.15,
+      "phone_match": 28.84,
+      "st_match": 1.19,
+      "house_match": 0.0,
+      "pc_match": 79.69,
+      "wiki_match": 93.47,
+      "cuisine_match": 37.92
+    },
+    "confidence": {
+      "n": 50768,
+      "mean": 0.7547,
+      "median": 0.76,
+      "p10": 0.672,
+      "p25": 0.718,
+      "p75": 0.8,
+      "p90": 0.836,
+      "min": 0.343,
+      "max": 0.93,
+      "pct_high": 25.25,
+      "pct_med": 74.6,
+      "pct_low": 0.14
+    },
+    "geom_types": {
+      "node": 325662,
+      "way": 5813
+    }
+  },
+  "toronto": {
+    "region": "toronto",
+    "totals": {
+      "total": 343479,
+      "osm_only": 166786,
+      "overture_only": 166513,
+      "conflated": 10180,
+      "pct_osm": 48.56,
+      "pct_overture": 48.48,
+      "pct_conflated": 2.96
+    },
+    "categories": [
+      {
+        "tier1": "Retail",
+        "total": 52843,
+        "osm_only": 27364,
+        "overture_only": 23537,
+        "conflated": 1942,
+        "pct_osm": 51.78,
+        "pct_overture": 44.54,
+        "pct_conflated": 3.68
+      },
+      {
+        "tier1": "Healthcare",
+        "total": 22008,
+        "osm_only": 7218,
+        "overture_only": 13284,
+        "conflated": 1506,
+        "pct_osm": 32.8,
+        "pct_overture": 60.36,
+        "pct_conflated": 6.84
+      },
+      {
+        "tier1": "Services",
+        "total": 25396,
+        "osm_only": 11746,
+        "overture_only": 12533,
+        "conflated": 1117,
+        "pct_osm": 46.25,
+        "pct_overture": 49.35,
+        "pct_conflated": 4.4
+      },
+      {
+        "tier1": "Community",
+        "total": 11832,
+        "osm_only": 4892,
+        "overture_only": 6793,
+        "conflated": 147,
+        "pct_osm": 41.35,
+        "pct_overture": 57.41,
+        "pct_conflated": 1.24
+      },
+      {
+        "tier1": "Finance",
+        "total": 13507,
+        "osm_only": 3656,
+        "overture_only": 9508,
+        "conflated": 343,
+        "pct_osm": 27.07,
+        "pct_overture": 70.39,
+        "pct_conflated": 2.54
+      },
+      {
+        "tier1": "Transportation",
+        "total": 43681,
+        "osm_only": 41038,
+        "overture_only": 2207,
+        "conflated": 436,
+        "pct_osm": 93.95,
+        "pct_overture": 5.05,
+        "pct_conflated": 1.0
+      },
+      {
+        "tier1": "Infrastructure",
+        "total": 8471,
+        "osm_only": 2588,
+        "overture_only": 5736,
+        "conflated": 147,
+        "pct_osm": 30.55,
+        "pct_overture": 67.71,
+        "pct_conflated": 1.74
+      },
+      {
+        "tier1": "Education",
+        "total": 9970,
+        "osm_only": 2444,
+        "overture_only": 7369,
+        "conflated": 157,
+        "pct_osm": 24.51,
+        "pct_overture": 73.91,
+        "pct_conflated": 1.57
+      },
+      {
+        "tier1": "Government",
+        "total": 10646,
+        "osm_only": 9464,
+        "overture_only": 1050,
+        "conflated": 132,
+        "pct_osm": 88.9,
+        "pct_overture": 9.86,
+        "pct_conflated": 1.24
+      },
+      {
+        "tier1": "Accommodation",
+        "total": 3286,
+        "osm_only": 2050,
+        "overture_only": 1199,
+        "conflated": 37,
+        "pct_osm": 62.39,
+        "pct_overture": 36.49,
+        "pct_conflated": 1.13
+      },
+      {
+        "tier1": "Entertainment",
+        "total": 2212,
+        "osm_only": 529,
+        "overture_only": 1640,
+        "conflated": 43,
+        "pct_osm": 23.92,
+        "pct_overture": 74.14,
+        "pct_conflated": 1.94
+      },
+      {
+        "tier1": "Food & Beverage",
+        "total": 46086,
+        "osm_only": 24173,
+        "overture_only": 18304,
+        "conflated": 3609,
+        "pct_osm": 52.45,
+        "pct_overture": 39.72,
+        "pct_conflated": 7.83
+      },
+      {
+        "tier1": "Parks & Nature",
+        "total": 10919,
+        "osm_only": 8566,
+        "overture_only": 2337,
+        "conflated": 16,
+        "pct_osm": 78.45,
+        "pct_overture": 21.4,
+        "pct_conflated": 0.15
+      },
+      {
+        "tier1": "Other / Uncategorized",
+        "total": 18458,
+        "osm_only": 10102,
+        "overture_only": 8347,
+        "conflated": 9,
+        "pct_osm": 54.73,
+        "pct_overture": 45.22,
+        "pct_conflated": 0.05
+      },
+      {
+        "tier1": "Professional & Business",
+        "total": 48419,
+        "osm_only": 3027,
+        "overture_only": 45100,
+        "conflated": 292,
+        "pct_osm": 6.25,
+        "pct_overture": 93.15,
+        "pct_conflated": 0.6
+      },
+      {
+        "tier1": "Culture & History",
+        "total": 4783,
+        "osm_only": 1643,
+        "overture_only": 3086,
+        "conflated": 54,
+        "pct_osm": 34.35,
+        "pct_overture": 64.52,
+        "pct_conflated": 1.13
+      },
+      {
+        "tier1": "Sports & Fitness",
+        "total": 6434,
+        "osm_only": 2435,
+        "overture_only": 3810,
+        "conflated": 189,
+        "pct_osm": 37.85,
+        "pct_overture": 59.22,
+        "pct_conflated": 2.94
+      },
+      {
+        "tier1": "Tourism & Recreation",
+        "total": 4528,
+        "osm_only": 3851,
+        "overture_only": 673,
+        "conflated": 4,
+        "pct_osm": 85.05,
+        "pct_overture": 14.86,
+        "pct_conflated": 0.09
+      }
+    ],
+    "match_signals": {
+      "n_conflated": 10180,
+      "web_match": 14.04,
+      "phone_match": 19.74,
+      "st_match": 0.31,
+      "house_match": 0.0,
+      "pc_match": 15.14,
+      "wiki_match": 96.99,
+      "cuisine_match": 37.8
+    },
+    "confidence": {
+      "n": 10180,
+      "mean": 0.7252,
+      "median": 0.723,
+      "p10": 0.658,
+      "p25": 0.686,
+      "p75": 0.762,
+      "p90": 0.808,
+      "min": 0.407,
+      "max": 0.929,
+      "pct_high": 12.29,
+      "pct_med": 87.53,
+      "pct_low": 0.18
+    },
+    "geom_types": {
+      "node": 171347,
+      "way": 5619
+    }
+  },
+  "turkey": {
+    "region": "turkey",
+    "totals": {
+      "total": 2201304,
+      "osm_only": 306263,
+      "overture_only": 1864146,
+      "conflated": 30895,
+      "pct_osm": 13.91,
+      "pct_overture": 84.68,
+      "pct_conflated": 1.4
+    },
+    "categories": [
+      {
+        "tier1": "Retail",
+        "total": 418611,
+        "osm_only": 47187,
+        "overture_only": 365708,
+        "conflated": 5716,
+        "pct_osm": 11.27,
+        "pct_overture": 87.36,
+        "pct_conflated": 1.37
+      },
+      {
+        "tier1": "Healthcare",
+        "total": 112758,
+        "osm_only": 23710,
+        "overture_only": 84304,
+        "conflated": 4744,
+        "pct_osm": 21.03,
+        "pct_overture": 74.77,
+        "pct_conflated": 4.21
+      },
+      {
+        "tier1": "Services",
+        "total": 122369,
+        "osm_only": 7474,
+        "overture_only": 114294,
+        "conflated": 601,
+        "pct_osm": 6.11,
+        "pct_overture": 93.4,
+        "pct_conflated": 0.49
+      },
+      {
+        "tier1": "Community",
+        "total": 117142,
+        "osm_only": 72392,
+        "overture_only": 44634,
+        "conflated": 116,
+        "pct_osm": 61.8,
+        "pct_overture": 38.1,
+        "pct_conflated": 0.1
+      },
+      {
+        "tier1": "Finance",
+        "total": 57321,
+        "osm_only": 6476,
+        "overture_only": 47427,
+        "conflated": 3418,
+        "pct_osm": 11.3,
+        "pct_overture": 82.74,
+        "pct_conflated": 5.96
+      },
+      {
+        "tier1": "Transportation",
+        "total": 77662,
+        "osm_only": 44614,
+        "overture_only": 30006,
+        "conflated": 3042,
+        "pct_osm": 57.45,
+        "pct_overture": 38.64,
+        "pct_conflated": 3.92
+      },
+      {
+        "tier1": "Infrastructure",
+        "total": 74580,
+        "osm_only": 5642,
+        "overture_only": 68723,
+        "conflated": 215,
+        "pct_osm": 7.57,
+        "pct_overture": 92.15,
+        "pct_conflated": 0.29
+      },
+      {
+        "tier1": "Education",
+        "total": 97813,
+        "osm_only": 2900,
+        "overture_only": 94203,
+        "conflated": 710,
+        "pct_osm": 2.96,
+        "pct_overture": 96.31,
+        "pct_conflated": 0.73
+      },
+      {
+        "tier1": "Government",
+        "total": 33536,
+        "osm_only": 3679,
+        "overture_only": 29492,
+        "conflated": 365,
+        "pct_osm": 10.97,
+        "pct_overture": 87.94,
+        "pct_conflated": 1.09
+      },
+      {
+        "tier1": "Accommodation",
+        "total": 80618,
+        "osm_only": 4222,
+        "overture_only": 73786,
+        "conflated": 2610,
+        "pct_osm": 5.24,
+        "pct_overture": 91.53,
+        "pct_conflated": 3.24
+      },
+      {
+        "tier1": "Entertainment",
+        "total": 26429,
+        "osm_only": 530,
+        "overture_only": 25795,
+        "conflated": 104,
+        "pct_osm": 2.01,
+        "pct_overture": 97.6,
+        "pct_conflated": 0.39
+      },
+      {
+        "tier1": "Food & Beverage",
+        "total": 314421,
+        "osm_only": 28945,
+        "overture_only": 277542,
+        "conflated": 7934,
+        "pct_osm": 9.21,
+        "pct_overture": 88.27,
+        "pct_conflated": 2.52
+      },
+      {
+        "tier1": "Parks & Nature",
+        "total": 75482,
+        "osm_only": 14056,
+        "overture_only": 61339,
+        "conflated": 87,
+        "pct_osm": 18.62,
+        "pct_overture": 81.26,
+        "pct_conflated": 0.12
+      },
+      {
+        "tier1": "Other / Uncategorized",
+        "total": 97876,
+        "osm_only": 31934,
+        "overture_only": 65898,
+        "conflated": 44,
+        "pct_osm": 32.63,
+        "pct_overture": 67.33,
+        "pct_conflated": 0.04
+      },
+      {
+        "tier1": "Professional & Business",
+        "total": 358819,
+        "osm_only": 5995,
+        "overture_only": 352043,
+        "conflated": 781,
+        "pct_osm": 1.67,
+        "pct_overture": 98.11,
+        "pct_conflated": 0.22
+      },
+      {
+        "tier1": "Culture & History",
+        "total": 63010,
+        "osm_only": 3101,
+        "overture_only": 59713,
+        "conflated": 196,
+        "pct_osm": 4.92,
+        "pct_overture": 94.77,
+        "pct_conflated": 0.31
+      },
+      {
+        "tier1": "Sports & Fitness",
+        "total": 41751,
+        "osm_only": 893,
+        "overture_only": 40657,
+        "conflated": 201,
+        "pct_osm": 2.14,
+        "pct_overture": 97.38,
+        "pct_conflated": 0.48
+      },
+      {
+        "tier1": "Tourism & Recreation",
+        "total": 31106,
+        "osm_only": 2513,
+        "overture_only": 28582,
+        "conflated": 11,
+        "pct_osm": 8.08,
+        "pct_overture": 91.89,
+        "pct_conflated": 0.04
+      }
+    ],
+    "match_signals": {
+      "n_conflated": 30895,
+      "web_match": 44.3,
+      "phone_match": 13.34,
+      "st_match": 1.77,
+      "house_match": 0.0,
+      "pc_match": 21.15,
+      "wiki_match": 90.74,
+      "cuisine_match": 45.89
+    },
+    "confidence": {
+      "n": 30895,
+      "mean": 0.7136,
+      "median": 0.716,
+      "p10": 0.639,
+      "p25": 0.674,
+      "p75": 0.758,
+      "p90": 0.793,
+      "min": 0.343,
+      "max": 0.906,
+      "pct_high": 8.42,
+      "pct_med": 91.34,
+      "pct_low": 0.24
+    },
+    "geom_types": {
+      "node": 332317,
+      "way": 4841
+    }
+  },
+  "uk": {
+    "region": "uk",
+    "totals": {
+      "total": 4622174,
+      "osm_only": 947908,
+      "overture_only": 3551749,
+      "conflated": 122517,
+      "pct_osm": 20.51,
+      "pct_overture": 76.84,
+      "pct_conflated": 2.65
+    },
+    "categories": [
+      {
+        "tier1": "Retail",
+        "total": 682041,
+        "osm_only": 74787,
+        "overture_only": 584195,
+        "conflated": 23059,
+        "pct_osm": 10.97,
+        "pct_overture": 85.65,
+        "pct_conflated": 3.38
+      },
+      {
+        "tier1": "Healthcare",
+        "total": 223793,
+        "osm_only": 9049,
+        "overture_only": 203887,
+        "conflated": 10857,
+        "pct_osm": 4.04,
+        "pct_overture": 91.11,
+        "pct_conflated": 4.85
+      },
+      {
+        "tier1": "Services",
+        "total": 350968,
+        "osm_only": 30725,
+        "overture_only": 306186,
+        "conflated": 14057,
+        "pct_osm": 8.75,
+        "pct_overture": 87.24,
+        "pct_conflated": 4.01
+      },
+      {
+        "tier1": "Community",
+        "total": 201715,
+        "osm_only": 52928,
+        "overture_only": 146522,
+        "conflated": 2265,
+        "pct_osm": 26.24,
+        "pct_overture": 72.64,
+        "pct_conflated": 1.12
+      },
+      {
+        "tier1": "Finance",
+        "total": 103393,
+        "osm_only": 7220,
+        "overture_only": 92723,
+        "conflated": 3450,
+        "pct_osm": 6.98,
+        "pct_overture": 89.68,
+        "pct_conflated": 3.34
+      },
+      {
+        "tier1": "Transportation",
+        "total": 401790,
+        "osm_only": 325350,
+        "overture_only": 70485,
+        "conflated": 5955,
+        "pct_osm": 80.98,
+        "pct_overture": 17.54,
+        "pct_conflated": 1.48
+      },
+      {
+        "tier1": "Infrastructure",
+        "total": 205485,
+        "osm_only": 28877,
+        "overture_only": 174666,
+        "conflated": 1942,
+        "pct_osm": 14.05,
+        "pct_overture": 85.0,
+        "pct_conflated": 0.95
+      },
+      {
+        "tier1": "Education",
+        "total": 169386,
+        "osm_only": 5507,
+        "overture_only": 161978,
+        "conflated": 1901,
+        "pct_osm": 3.25,
+        "pct_overture": 95.63,
+        "pct_conflated": 1.12
+      },
+      {
+        "tier1": "Government",
+        "total": 64374,
+        "osm_only": 27944,
+        "overture_only": 33199,
+        "conflated": 3231,
+        "pct_osm": 43.41,
+        "pct_overture": 51.57,
+        "pct_conflated": 5.02
+      },
+      {
+        "tier1": "Accommodation",
+        "total": 110620,
+        "osm_only": 6755,
+        "overture_only": 100029,
+        "conflated": 3836,
+        "pct_osm": 6.11,
+        "pct_overture": 90.43,
+        "pct_conflated": 3.47
+      },
+      {
+        "tier1": "Entertainment",
+        "total": 47917,
+        "osm_only": 4803,
+        "overture_only": 42471,
+        "conflated": 643,
+        "pct_osm": 10.02,
+        "pct_overture": 88.63,
+        "pct_conflated": 1.34
+      },
+      {
+        "tier1": "Food & Beverage",
+        "total": 465854,
+        "osm_only": 70661,
+        "overture_only": 354512,
+        "conflated": 40681,
+        "pct_osm": 15.17,
+        "pct_overture": 76.1,
+        "pct_conflated": 8.73
+      },
+      {
+        "tier1": "Parks & Nature",
+        "total": 121379,
+        "osm_only": 44755,
+        "overture_only": 75579,
+        "conflated": 1045,
+        "pct_osm": 36.87,
+        "pct_overture": 62.27,
+        "pct_conflated": 0.86
+      },
+      {
+        "tier1": "Other / Uncategorized",
+        "total": 448013,
+        "osm_only": 186530,
+        "overture_only": 261179,
+        "conflated": 304,
+        "pct_osm": 41.63,
+        "pct_overture": 58.3,
+        "pct_conflated": 0.07
+      },
+      {
+        "tier1": "Professional & Business",
+        "total": 747198,
+        "osm_only": 10755,
+        "overture_only": 730172,
+        "conflated": 6271,
+        "pct_osm": 1.44,
+        "pct_overture": 97.72,
+        "pct_conflated": 0.84
+      },
+      {
+        "tier1": "Culture & History",
+        "total": 92257,
+        "osm_only": 25324,
+        "overture_only": 65513,
+        "conflated": 1420,
+        "pct_osm": 27.45,
+        "pct_overture": 71.01,
+        "pct_conflated": 1.54
+      },
+      {
+        "tier1": "Sports & Fitness",
+        "total": 139050,
+        "osm_only": 8036,
+        "overture_only": 129508,
+        "conflated": 1506,
+        "pct_osm": 5.78,
+        "pct_overture": 93.14,
+        "pct_conflated": 1.08
+      },
+      {
+        "tier1": "Tourism & Recreation",
+        "total": 46941,
+        "osm_only": 27902,
+        "overture_only": 18945,
+        "conflated": 94,
+        "pct_osm": 59.44,
+        "pct_overture": 40.36,
+        "pct_conflated": 0.2
+      }
+    ],
+    "match_signals": {
+      "n_conflated": 122517,
+      "web_match": 19.72,
+      "phone_match": 13.29,
+      "st_match": 4.91,
+      "house_match": 0.0,
+      "pc_match": 44.33,
+      "wiki_match": 91.33,
+      "cuisine_match": 40.61
+    },
+    "confidence": {
+      "n": 122517,
+      "mean": 0.727,
+      "median": 0.732,
+      "p10": 0.648,
+      "p25": 0.693,
+      "p75": 0.769,
+      "p90": 0.807,
+      "min": 0.336,
+      "max": 0.935,
+      "pct_high": 12.19,
+      "pct_med": 87.53,
+      "pct_low": 0.29
+    },
+    "geom_types": {
+      "node": 1032943,
+      "way": 37482
+    }
+  },
+  "taxonomy": {
+    "osm_rules": 577,
+    "overture_rules": 1539,
+    "tier1_count": 17,
+    "tier2_count": 196,
+    "discrepancies": []
+  }
+}

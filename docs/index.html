@@ -411,8 +411,8 @@
     const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? Math.round(n/1e3)+'k' : n.toLocaleString();
 
     Promise.all([
-        fetch('/paper/output/stats/all_stats.json').then(r => r.json()).catch(() => null),
-        fetch('/taxonomy.json').then(r => r.json()).catch(() => null),
+        fetch('all_stats.json').then(r => r.json()).catch(() => null),
+        fetch('taxonomy.json').then(r => r.json()).catch(() => null),
     ]).then(([stats, tax]) => {
         if (stats) {
             const regions = Object.keys(stats).filter(k => k !== 'taxonomy' && k !== 'toronto');
