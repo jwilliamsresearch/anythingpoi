@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credits & Licensing &mdash; AnythingPOI</title>
+    <link rel="stylesheet" href="site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-brand">
+            <svg width="18" height="22" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                <path d="M10 0C4.48 0 0 4.48 0 10c0 7.5 10 14 10 14s10-6.5 10-14c0-5.52-4.48-10-10-10z" fill="var(--accent)"/>
+                <circle cx="10" cy="10" r="4" fill="white"/>
+            </svg>
+            <span class="site-brand-title">AnythingPOI</span>
+        </a>
+        <div class="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="methods.html">Methodology <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <a href="methods.html">Pipeline Methods</a>
+                    <a href="taxonomy.html">Taxonomy</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="release.html">Download <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dd-label">Aurora v0.1</div>
+                    <a href="release.html#germany">&#127465;&#127466; Germany</a>
+                    <a href="release.html#uk">&#127468;&#127463; United Kingdom</a>
+                    <a href="release.html#canada">&#127464;&#127462; Canada</a>
+                    <a href="release.html#turkey">🇹🇷 Türkiye</a>
+                    <a href="release.html#netherlands">&#127475;&#127473; Netherlands</a>
+                    <a href="release.html#australia">&#127462;&#127482; Australia</a>
+                    <div class="nav-dd-divider"></div>
+                    <a href="release.html">All releases &rarr;</a>
+                </div>
+            </div>
+            <a href="credits.html" class="active">Credits</a>
+            <a href="explore.html" class="btn-primary">Open Map &rarr;</a>
+        </div>
+    </nav>
+
+    <header class="taxonomy-header">
+        <div class="taxonomy-header-inner">
+            <div>
+                <p class="section-label" style="margin-bottom:4px;">Transparency</p>
+                <h1 class="section-title" style="margin:0; font-size:2.5rem;">Credits & Licensing</h1>
+                <p style="color:var(--text-2); margin-top:8px; font-size:1.1rem;">Respecting the contributors and foundations behind the data.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="page-wrap">
+            <div style="max-width:800px;">
+                <h2 style="font-size:1.5rem; font-weight:700; margin-bottom:24px;">Data Licensing</h2>
+                <p class="section-body">
+                    AnythingPOI is a derivative dataset that fuses two primary open data sources. 
+                    Users of the data must adhere to the following licenses:
+                </p>
+
+                <div class="source-card" style="margin-bottom:32px;">
+                    <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:12px;">OpenStreetMap (OSM)</h3>
+                    <p style="font-size:0.95rem; color:var(--text-2); line-height:1.6;">
+                        Data is © OpenStreetMap contributors and available under the 
+                        <a href="https://opendatacommons.org/licenses/odbl/" style="color:var(--accent-2); font-weight:600;">Open Database License (ODbL)</a>. 
+                        Any derivative works using OSM data must also be licensed under the ODbL and provide appropriate attribution.
+                    </p>
+                </div>
+
+                <div class="source-card" style="margin-bottom:32px;">
+                    <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:12px;">Overture Maps Foundation</h3>
+                    <p style="font-size:0.95rem; color:var(--text-2); line-height:1.6;">
+                        Data is © Overture Maps Foundation and available under the 
+                        <a href="https://cdla.dev/permissive-2-0/" style="color:var(--accent-2); font-weight:600;">CDLA Permissive 2.0</a> license. 
+                        Users may copy, distribute, and modify the data with attribution.
+                    </p>
+                </div>
+
+                <div class="source-card" style="margin-bottom:48px;">
+                    <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:12px;">Wikidata</h3>
+                    <p style="font-size:0.95rem; color:var(--text-2); line-height:1.6;">
+                        Wikidata items are available under the 
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/" style="color:var(--accent-2); font-weight:600;">Creative Commons CC0 1.0 Universal Public Domain Dedication</a>.
+                    </p>
+                </div>
+
+                <h2 style="font-size:1.5rem; font-weight:700; margin-bottom:24px;">Acknowledgments</h2>
+                <p class="section-body">
+                    This project would not be possible without the incredible work of the global open mapping community. 
+                    Special thanks to the thousands of OpenStreetMap contributors who map their local communities 
+                    every day, and the Overture Maps Foundation for providing a scalable, structured alternative for 
+                    global POI data.
+                </p>
+                <p class="section-body">
+                    <strong>Technical Stack:</strong> PyOsmium, DuckDB, H3-Py, Pandas, Tippecanoe, PMTiles, and MapLibre.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>AnythingPOI &mdash; Aurora v0.1</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="methods.html">Methods</a>
+                <a href="taxonomy.html">Taxonomy</a>
+                <a href="release.html">Download</a>
+                <a href="credits.html">Credits</a>
+            </div>
+            <span>Data: &copy; OpenStreetMap contributors (ODbL) &middot; &copy; Overture Maps Foundation (CDLA 2.0)</span>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

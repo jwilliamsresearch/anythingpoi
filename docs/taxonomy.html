@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnythingPOI &mdash; Taxonomy</title>
+    <link rel="stylesheet" href="site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+</head>
+<body>
+
+    <!-- ── Navbar ─────────────────────────────────────────────── -->
+    <nav class="site-nav">
+        <a href="index.html" class="site-brand">
+            <svg width="18" height="22" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                <path d="M10 0C4.48 0 0 4.48 0 10c0 7.5 10 14 10 14s10-6.5 10-14c0-5.52-4.48-10-10-10z" fill="var(--accent)"/>
+                <circle cx="10" cy="10" r="4" fill="white"/>
+            </svg>
+            <span class="site-brand-title">AnythingPOI</span>
+            <span class="site-brand-tag">Fused Open POI Dataset</span>
+        </a>
+        <div class="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <div class="nav-dropdown active">
+                <a class="nav-dropdown-trigger active" href="methods.html">Methodology <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <a href="methods.html">Pipeline Methods</a>
+                    <a href="taxonomy.html" class="active">Taxonomy</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="release.html">Download <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dd-label">Aurora v0.1</div>
+                    <a href="release.html#germany">&#127465;&#127466; Germany</a>
+                    <a href="release.html#uk">&#127468;&#127463; United Kingdom</a>
+                    <a href="release.html#canada">&#127464;&#127462; Canada</a>
+                    <a href="release.html#turkey">🇹🇷 Türkiye</a>
+                    <a href="release.html#netherlands">&#127475;&#127473; Netherlands</a>
+                    <a href="release.html#australia">&#127462;&#127482; Australia</a>
+                    <div class="nav-dd-divider"></div>
+                    <a href="release.html">All releases &rarr;</a>
+                </div>
+            </div>
+            <a href="credits.html">Credits</a>
+            <a href="explore.html" class="btn-primary">Open Map &rarr;</a>
+        </div>
+    </nav>
+
+    <!-- ── Page header ────────────────────────────────────────── -->
+    <div class="taxonomy-header">
+        <div class="taxonomy-header-inner">
+            <div>
+                <p class="section-label" style="margin:0 0 4px">Classification system</p>
+                <h1 style="font-size:1.6rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;margin:0 0 6px;">
+                    POI Taxonomy
+                </h1>
+                <p style="color:var(--text-2);font-size:0.9rem;margin:0;max-width:560px;">
+                    Two-level hierarchy mapping OSM tags and Overture category strings to
+                    <span id="tax-counts">17 top-level categories</span>.
+                    Cell area represents the number of classification rules.
+                    <span id="disc-note" style="color:#b45309"></span>
+                </p>
+            </div>
+            <div class="tax-controls">
+                <button class="tax-view-btn active" id="btn-treemap">Treemap</button>
+                <button class="tax-view-btn" id="btn-table">Table</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Tooltip ────────────────────────────────────────────── -->
+    <div id="tax-tooltip" hidden></div>
+
+    <!-- ── Treemap ────────────────────────────────────────────── -->
+    <div id="treemap-view">
+        <div id="treemap-wrap">
+            <svg id="treemap-svg"></svg>
+        </div>
+        <div style="padding:8px 24px;font-size:0.72rem;color:var(--text-3);border-bottom:1px solid var(--border-light);">
+            Cell size = total classification rules (OSM + Overture). Hover for details.
+        </div>
+    </div>
+
+    <!-- ── Table ──────────────────────────────────────────────── -->
+    <div id="table-view" style="display:none">
+        <div class="tax-table-wrap">
+            <table class="tax-table" id="tax-table">
+                <thead>
+                    <tr>
+                        <th style="width:28%">Tier 1 / Tier 2</th>
+                        <th style="width:18%">Sources</th>
+                        <th style="width:12%">OSM rules</th>
+                        <th style="width:12%">Overture rules</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="tax-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+    const tooltip = document.getElementById('tax-tooltip');
+
+    async function main() {
+        const data = await fetch('/taxonomy.json').then(r => r.json());
+        const { taxonomy, stats } = data;
+
+        // Live counts
+        document.getElementById('tax-counts').textContent =
+            `${stats.tier1_count} top-level categories and ${stats.tier2_count} subcategories`;
+
+        // Discrepancy note
+        if (stats.discrepancies && stats.discrepancies.length) {
+            document.getElementById('disc-note').textContent =
+                ` · ${stats.discrepancies.length} known cross-source discrepancies tracked.`;
+        }
+
+        buildTreemap(taxonomy);
+        buildTable(taxonomy, stats.discrepancies || []);
+    }
+
+    // ── Treemap ───────────────────────────────────────────────
+    function buildTreemap(taxonomy) {
+        const wrap  = document.getElementById('treemap-wrap');
+        const svgEl = document.getElementById('treemap-svg');
+        const W     = wrap.clientWidth || 1100;
+        const H     = Math.max(500, Math.round(W * 0.52));
+
+        svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svgEl.setAttribute('height', H);
+
+        const hierarchyData = {
+            name: 'root',
+            children: Object.entries(taxonomy).map(([t1, info]) => ({
+                name:  t1,
+                color: info.color,
+                children: Object.entries(info.tier2).map(([t2, stats]) => ({
+                    name:     t2,
+                    parent:   t1,
+                    color:    info.color,
+                    value:    Math.max(1, stats.osm_rules + stats.overture_rules),
+                    osm:      stats.osm_rules,
+                    overture: stats.overture_rules,
+                    sources:  stats.sources,
+                }))
+            }))
+        };
+
+        const root = d3.hierarchy(hierarchyData)
+            .sum(d => d.value || 0)
+            .sort((a, b) => b.value - a.value);
+
+        d3.treemap()
+            .tile(d3.treemapSquarify.ratio(1.4))
+            .size([W, H])
+            .paddingOuter(5)
+            .paddingTop(20)
+            .paddingInner(1)
+            (root);
+
+        const svg = d3.select('#treemap-svg');
+
+        // Tier-1 groups
+        const t1Groups = svg.selectAll('g.t1-g')
+            .data(root.children)
+            .join('g')
+            .attr('class', 't1-g');
+
+        // Tier-1 background
+        t1Groups.append('rect')
+            .attr('x',      d => d.x0)
+            .attr('y',      d => d.y0)
+            .attr('width',  d => Math.max(0, d.x1 - d.x0))
+            .attr('height', d => Math.max(0, d.y1 - d.y0))
+            .attr('fill',   d => d.data.color)
+            .attr('opacity', 0.15);
+
+        // Tier-1 label bar
+        t1Groups.append('text')
+            .attr('class', 'node-label-t1')
+            .attr('x', d => d.x0 + 5)
+            .attr('y', d => d.y0 + 12)
+            .attr('fill', d => d.data.color)
+            .text(d => {
+                const w = d.x1 - d.x0;
+                return w > 60 ? d.data.name : '';
+            });
+
+        // Tier-2 leaves
+        const t2Cells = t1Groups.selectAll('g.t2-g')
+            .data(d => d.children || [])
+            .join('g')
+            .attr('class', 't2-g')
+            .style('cursor', 'default');
+
+        t2Cells.append('rect')
+            .attr('x',      d => d.x0 + 1)
+            .attr('y',      d => d.y0 + 1)
+            .attr('width',  d => Math.max(0, d.x1 - d.x0 - 2))
+            .attr('height', d => Math.max(0, d.y1 - d.y0 - 2))
+            .attr('rx', 2)
+            .attr('fill', d => d.data.color)
+            .attr('opacity', d => {
+                const n = d.data.sources ? d.data.sources.length : 1;
+                return n > 1 ? 0.85 : 0.55;
+            })
+            .on('mousemove', (event, d) => {
+                const srcLabel = d.data.sources && d.data.sources.length > 1
+                    ? 'OSM + Overture'
+                    : d.data.sources && d.data.sources[0] === 'osm'
+                        ? 'OSM only'
+                        : 'Overture only';
+                tooltip.innerHTML = `
+                    <strong>${d.data.name}</strong>
+                    ${d.data.parent}<br>
+                    ${srcLabel}<br>
+                    <span style="opacity:0.7">${d.data.osm} OSM &middot; ${d.data.overture} Overture rules</span>
+                `;
+                tooltip.hidden = false;
+                tooltip.style.left = (event.clientX + 14) + 'px';
+                tooltip.style.top  = (event.clientY - 10) + 'px';
+            })
+            .on('mouseleave', () => { tooltip.hidden = true; });
+
+        // Tier-2 labels (only if cell is big enough)
+        t2Cells.append('text')
+            .attr('class', 'node-label-t2')
+            .attr('x', d => (d.x0 + d.x1) / 2)
+            .attr('y', d => (d.y0 + d.y1) / 2)
+            .attr('text-anchor', 'middle')
+            .attr('fill', 'white')
+            .text(d => {
+                const w = d.x1 - d.x0;
+                const h = d.y1 - d.y0;
+                if (w < 40 || h < 16) return '';
+                const name = d.data.name;
+                return w < 70 ? name.split(' ')[0] : name;
+            });
+    }
+
+    // ── Table ─────────────────────────────────────────────────
+    function buildTable(taxonomy, discrepancies) {
+        const discSet = new Set(discrepancies.map(d => d.tier2));
+        const tbody   = document.getElementById('tax-tbody');
+        let html      = '';
+
+        Object.entries(taxonomy).forEach(([t1, info]) => {
+            html += `<tr class="t1-header-row">
+                <td colspan="5">
+                    <span class="t1-swatch" style="background:${info.color}"></span>
+                    ${t1}
+                    <span style="color:var(--text-3);font-weight:400;font-size:0.75rem;margin-left:8px;">
+                        ${Object.keys(info.tier2).length} subcategories
+                    </span>
+                </td>
+            </tr>`;
+
+            Object.entries(info.tier2).forEach(([t2, stats]) => {
+                const isBoth    = stats.sources.includes('osm') && stats.sources.includes('overture');
+                const isOSM     = stats.sources.includes('osm') && !isBoth;
+                const isOverture= stats.sources.includes('overture') && !isBoth;
+                const srcHtml   = isBoth
+                    ? `<span class="src-pill src-pill-both">Both</span>`
+                    : isOSM
+                        ? `<span class="src-pill src-pill-osm">OSM</span>`
+                        : `<span class="src-pill src-pill-overture">Overture</span>`;
+
+                const discHtml  = discSet.has(t2)
+                    ? `<span class="discrepancy-flag">&#9888; cross-source split</span>`
+                    : '';
+
+                html += `<tr>
+                    <td style="padding-left:28px">${t2}</td>
+                    <td>${srcHtml}</td>
+                    <td><code class="rule-count">${stats.osm_rules}</code></td>
+                    <td><code class="rule-count">${stats.overture_rules}</code></td>
+                    <td>${discHtml}</td>
+                </tr>`;
+            });
+        });
+
+        tbody.innerHTML = html;
+    }
+
+    // ── View toggle ───────────────────────────────────────────
+    document.getElementById('btn-treemap').addEventListener('click', () => {
+        document.getElementById('treemap-view').style.display = 'block';
+        document.getElementById('table-view').style.display   = 'none';
+        document.getElementById('btn-treemap').classList.add('active');
+        document.getElementById('btn-table').classList.remove('active');
+    });
+
+    document.getElementById('btn-table').addEventListener('click', () => {
+        document.getElementById('treemap-view').style.display = 'none';
+        document.getElementById('table-view').style.display   = 'block';
+        document.getElementById('btn-table').classList.add('active');
+        document.getElementById('btn-treemap').classList.remove('active');
+    });
+
+    main().catch(console.error);
+    </script>
+    <!-- ── Footer ─────────────────────────────────────────────── -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>AnythingPOI &mdash; Aurora v0.1</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="methods.html">Methods</a>
+                <a href="taxonomy.html">Taxonomy</a>
+                <a href="release.html">Download</a>
+                <a href="credits.html">Credits</a>
+            </div>
+            <span>Data: &copy; OpenStreetMap contributors (ODbL) &middot; &copy; Overture Maps Foundation (CDLA 2.0)</span>
+        </div>
+    </footer>
+</body>
+</html>
+
+

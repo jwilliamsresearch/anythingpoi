@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download &mdash; Aurora v0.1 &mdash; AnythingPOI</title>
+    <meta name="description" content="Download AnythingPOI Aurora v0.1 — GeoParquet and PMTiles for Germany, UK, Canada, Türkiye, and the Netherlands.">
+    <link rel="stylesheet" href="site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-brand">
+            <svg width="18" height="22" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                <path d="M10 0C4.48 0 0 4.48 0 10c0 7.5 10 14 10 14s10-6.5 10-14c0-5.52-4.48-10-10-10z" fill="var(--accent)"/>
+                <circle cx="10" cy="10" r="4" fill="white"/>
+            </svg>
+            <span class="site-brand-title">AnythingPOI</span>
+            <span class="site-brand-tag">Fused Open POI Dataset</span>
+        </a>
+        <div class="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="methods.html">Methodology <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <a href="methods.html">Pipeline Methods</a>
+                    <a href="taxonomy.html">Taxonomy</a>
+                </div>
+            </div>
+            <div class="nav-dropdown active">
+                <a class="nav-dropdown-trigger active" href="release.html">Download <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dd-label">Aurora v0.1</div>
+                    <a href="#germany">&#127465;&#127466; Germany</a>
+                    <a href="#uk">&#127468;&#127463; United Kingdom</a>
+                    <a href="#canada">&#127464;&#127462; Canada</a>
+                    <a href="#turkey">🇹🇷 Türkiye</a>
+                    <a href="#netherlands">&#127475;&#127473; Netherlands</a>
+                    <a href="#australia">&#127462;&#127482; Australia</a>
+                    <div class="nav-dd-divider"></div>
+                    <a href="#changelog">Changelog</a>
+                </div>
+            </div>
+            <a href="credits.html">Credits</a>
+            <a href="explore.html" class="btn-primary">Open Map &rarr;</a>
+        </div>
+    </nav>
+
+    <header class="taxonomy-header">
+        <div class="taxonomy-header-inner">
+            <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
+                <div style="width:88px;height:88px;background:white;border-radius:10px;border:1px solid var(--border-light);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <img src="img/aurora.png" alt="Aurora" style="width:100%;height:100%;object-fit:contain;">
+                </div>
+                <div>
+                    <p class="section-label" style="margin-bottom:4px;">Current release</p>
+                    <h1 class="section-title" style="margin:0;font-size:2rem;">Aurora <span style="font-weight:400;color:var(--text-3)">v0.1</span></h1>
+                    <p style="color:var(--text-2);margin-top:6px;font-size:1rem;">Released 30 April 2026 &mdash; first national-scale fused POI dataset</p>
+                    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                        <span class="tech-tag">6 countries</span>
+                        <span class="tech-tag">23M+ POIs</span>
+                        <span class="tech-tag">GeoParquet</span>
+                        <span class="tech-tag">PMTiles</span>
+                        <span class="tech-tag">Zenodo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div style="background:#fffbeb;border-bottom:1px solid #fde68a;padding:12px 24px;font-size:0.85rem;color:#92400e;">
+        <div style="max-width:var(--max-w);margin:0 auto;">
+            <strong>Licence:</strong> Derivative of OSM (ODbL) + Overture (CDLA Permissive 2.0). Attribution to both upstream sources required. See <a href="credits.html" style="color:#92400e;font-weight:600;">Credits &rarr;</a>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="page-wrap">
+
+            <div class="dl-country" id="germany">
+                <div class="dl-country-header">
+                    <img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/de.svg" width="32" height="32" alt="" style="border-radius:50%;">
+                    <div>
+                        <h2 class="dl-country-title">Germany</h2>
+                        <p class="dl-country-meta">Aurora v0.1 &mdash; 30 April 2026</p>
+                    </div>
+                    <div class="dl-country-stats">
+                        <span><strong>6,763,796</strong> POIs</span>
+                        <span><strong>213,532</strong> conflated</span>
+                        <span>OSM 35.8% &middot; Overture 61.0%</span>
+                    </div>
+                </div>
+                <div class="dl-cards">
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#128190;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">GeoParquet Bundle</div>
+                            <div class="dl-card-desc">18 category files &middot; 35 columns &middot; EPSG:4326 &middot; Snappy</div>
+                            <code class="dl-filename">anythingpoi_germany_aurora_v0.1_parquet.zip</code>
+                        </div>
+                        <div class="dl-card-meta">~2.1 GB</div>
+                        <a href="https://zenodo.org/records/20013689" class="dl-btn" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#127760;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">PMTiles</div>
+                            <div class="dl-card-desc">Vector tiles z4&ndash;z16 &middot; 4 source layers &middot; MapLibre ready</div>
+                            <code class="dl-filename">anythingpoi_germany_aurora_v0.1.pmtiles</code>
+                        </div>
+                        <div class="dl-card-meta">~3.5 GB</div>
+                        <a href="https://zenodo.org/records/20013689" class="dl-btn dl-btn-secondary" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dl-country" id="uk">
+                <div class="dl-country-header">
+                    <img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/gb.svg" width="32" height="32" alt="" style="border-radius:50%;">
+                    <div>
+                        <h2 class="dl-country-title">United Kingdom</h2>
+                        <p class="dl-country-meta">Aurora v0.1 &mdash; 30 April 2026</p>
+                    </div>
+                    <div class="dl-country-stats">
+                        <span><strong>4,622,174</strong> POIs</span>
+                        <span><strong>122,517</strong> conflated</span>
+                        <span>OSM 20.5% &middot; Overture 76.8%</span>
+                    </div>
+                </div>
+                <div class="dl-cards">
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#128190;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">GeoParquet Bundle</div>
+                            <div class="dl-card-desc">18 category files &middot; 35 columns &middot; EPSG:4326 &middot; Snappy</div>
+                            <code class="dl-filename">anythingpoi_uk_aurora_v0.1_parquet.zip</code>
+                        </div>
+                        <div class="dl-card-meta">~870 MB</div>
+                        <a href="https://zenodo.org/records/20009115" class="dl-btn" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#127760;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">PMTiles</div>
+                            <div class="dl-card-desc">Vector tiles z4&ndash;z16 &middot; 4 source layers &middot; MapLibre ready</div>
+                            <code class="dl-filename">anythingpoi_uk_aurora_v0.1.pmtiles</code>
+                        </div>
+                        <div class="dl-card-meta">~2.8 GB</div>
+                        <a href="https://zenodo.org/records/20009115" class="dl-btn dl-btn-secondary" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dl-country" id="canada">
+                <div class="dl-country-header">
+                    <img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/ca.svg" width="32" height="32" alt="" style="border-radius:50%;">
+                    <div>
+                        <h2 class="dl-country-title">Canada</h2>
+                        <p class="dl-country-meta">Aurora v0.1 &mdash; 30 April 2026</p>
+                    </div>
+                    <div class="dl-country-stats">
+                        <span><strong>5,565,256</strong> POIs</span>
+                        <span><strong>75,405</strong> conflated</span>
+                        <span>OSM 8.1% &middot; Overture 90.5%</span>
+                    </div>
+                </div>
+                <div class="dl-cards">
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#128190;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">GeoParquet Bundle</div>
+                            <div class="dl-card-desc">18 category files &middot; 35 columns &middot; EPSG:4326 &middot; Snappy</div>
+                            <code class="dl-filename">anythingpoi_canada_aurora_v0.1_parquet.zip</code>
+                        </div>
+                        <div class="dl-card-meta">~1.2 GB</div>
+                        <a href="https://zenodo.org/records/20009008" class="dl-btn" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#127760;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">PMTiles</div>
+                            <div class="dl-card-desc">Vector tiles z4&ndash;z16 &middot; 4 source layers &middot; MapLibre ready</div>
+                            <code class="dl-filename">anythingpoi_canada_aurora_v0.1.pmtiles</code>
+                        </div>
+                        <div class="dl-card-meta">~4.3 GB</div>
+                        <a href="https://zenodo.org/records/20009008" class="dl-btn dl-btn-secondary" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dl-country" id="Türkiye">
+                <div class="dl-country-header">
+                    <img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/tr.svg" width="32" height="32" alt="" style="border-radius:50%;">
+                    <div>
+                        <h2 class="dl-country-title">Türkiye</h2>
+                        <p class="dl-country-meta">Aurora v0.1 &mdash; 30 April 2026</p>
+                    </div>
+                    <div class="dl-country-stats">
+                        <span><strong>2,201,304</strong> POIs</span>
+                        <span><strong>30,895</strong> conflated</span>
+                        <span>OSM 13.9% &middot; Overture 84.7%</span>
+                    </div>
+                </div>
+                <div class="dl-cards">
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#128190;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">GeoParquet Bundle</div>
+                            <div class="dl-card-desc">18 category files &middot; 35 columns &middot; EPSG:4326 &middot; Snappy</div>
+                            <code class="dl-filename">anythingpoi_turkey_aurora_v0.1_parquet.zip</code>
+                        </div>
+                        <div class="dl-card-meta">~460 MB</div>
+                        <a href="https://zenodo.org/records/20013733" class="dl-btn" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#127760;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">PMTiles</div>
+                            <div class="dl-card-desc">Vector tiles z4&ndash;z16 &middot; 4 source layers &middot; MapLibre ready</div>
+                            <code class="dl-filename">anythingpoi_turkey_aurora_v0.1.pmtiles</code>
+                        </div>
+                        <div class="dl-card-meta">~1.1 GB</div>
+                        <a href="https://zenodo.org/records/20013733" class="dl-btn dl-btn-secondary" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dl-country" id="netherlands">
+                <div class="dl-country-header">
+                    <img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/nl.svg" width="32" height="32" alt="" style="border-radius:50%;">
+                    <div>
+                        <h2 class="dl-country-title">Netherlands</h2>
+                        <p class="dl-country-meta">Aurora v0.1 &mdash; 30 April 2026</p>
+                    </div>
+                    <div class="dl-country-stats">
+                        <span><strong>1,782,538</strong> POIs</span>
+                        <span><strong>50,768</strong> conflated</span>
+                        <span>OSM 15.8% &middot; Overture 81.4%</span>
+                    </div>
+                </div>
+                <div class="dl-cards">
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#128190;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">GeoParquet Bundle</div>
+                            <div class="dl-card-desc">18 category files &middot; 35 columns &middot; EPSG:4326 &middot; Snappy</div>
+                            <code class="dl-filename">anythingpoi_netherlands_aurora_v0.1_parquet.zip</code>
+                        </div>
+                        <div class="dl-card-meta">~370 MB</div>
+                        <a href="https://zenodo.org/records/20013826" class="dl-btn" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#127760;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">PMTiles</div>
+                            <div class="dl-card-desc">Vector tiles z4&ndash;z16 &middot; 4 source layers &middot; MapLibre ready</div>
+                            <code class="dl-filename">anythingpoi_netherlands_aurora_v0.1.pmtiles</code>
+                        </div>
+                        <div class="dl-card-meta">~870 MB</div>
+                        <a href="https://zenodo.org/records/20013826" class="dl-btn dl-btn-secondary" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dl-country" id="australia">
+                <div class="dl-country-header">
+                    <img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/au.svg" width="32" height="32" alt="" style="border-radius:50%;">
+                    <div>
+                        <h2 class="dl-country-title">Australia</h2>
+                        <p class="dl-country-meta">Aurora v0.1 &mdash; 3 May 2026</p>
+                    </div>
+                    <div class="dl-country-stats">
+                        <span><strong>1,735,980</strong> POIs</span>
+                        <span><strong>51,636</strong> conflated</span>
+                        <span>OSM 18.4% &middot; Overture 78.6%</span>
+                    </div>
+                </div>
+                <div class="dl-cards">
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#128190;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">GeoParquet Bundle</div>
+                            <div class="dl-card-desc">18 category files &middot; 35 columns &middot; EPSG:4326 &middot; Snappy</div>
+                            <code class="dl-filename">anythingpoi_australia_aurora_v0.1_parquet.zip</code>
+                        </div>
+                        <div class="dl-card-meta">~220 MB</div>
+                        <a href="https://zenodo.org/records/20013770" class="dl-btn" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                    <div class="dl-card">
+                        <div class="dl-card-icon">&#127760;</div>
+                        <div class="dl-card-body">
+                            <div class="dl-card-title">PMTiles</div>
+                            <div class="dl-card-desc">Vector tiles z4&ndash;z16 &middot; 4 source layers &middot; MapLibre ready</div>
+                            <code class="dl-filename">anythingpoi_australia_aurora_v0.1.pmtiles</code>
+                        </div>
+                        <div class="dl-card-meta">~1.2 GB</div>
+                        <a href="https://zenodo.org/records/20013770" class="dl-btn dl-btn-secondary" target="_blank" rel="noopener">Download &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="changelog" style="margin-top:80px;padding-top:48px;border-top:2px solid var(--border-light);">
+                <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:32px;">Changelog</h2>
+                <div class="changelog-item">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                        <span class="tech-tag" style="background:var(--accent);color:white;border:none;">v0.1.0-aurora</span>
+                        <span style="font-size:0.85rem;color:var(--text-3);">30 April 2026</span>
+                    </div>
+                    <h3 style="font-size:1.1rem;font-weight:700;margin:0 0 8px;">Initial National Rollout</h3>
+                    <ul style="font-size:0.9rem;color:var(--text-2);line-height:1.75;padding-left:20px;margin:0;">
+                        <li><strong>5 countries:</strong> Germany, UK, Canada, Türkiye, Netherlands &mdash; 21.3M POIs total.</li>
+                        <li><strong>503k cross-source matches</strong> via H3 spatial blocking and Jaro&ndash;Winkler name similarity.</li>
+                        <li><strong>Taxonomy v1:</strong> 17 Tier-1 categories, 196 Tier-2 subcategories, 2,116 rules.</li>
+                        <li>Turbo-PMTiles engine supporting multi-million record encoding at national scale.</li>
+                    </ul>
+                </div>
+                <div style="margin-top:36px;opacity:0.65;">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                        <span class="tech-tag">v0.0.5-beta</span>
+                        <span style="font-size:0.85rem;color:var(--text-3);">28 April 2026</span>
+                    </div>
+                    <h3 style="font-size:1.1rem;font-weight:700;margin:0 0 6px;">Toronto Pilot</h3>
+                    <p style="font-size:0.9rem;color:var(--text-2);margin:0;">Verified H3 r11 conflation on Ontario PBF. Toronto: 343k POIs, near-perfect 50/50 source balance.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>AnythingPOI &mdash; Aurora v0.1</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="methods.html">Methods</a>
+                <a href="taxonomy.html">Taxonomy</a>
+                <a href="release.html">Download</a>
+                <a href="credits.html">Credits</a>
+            </div>
+            <span>Data: &copy; OpenStreetMap contributors (ODbL) &middot; &copy; Overture Maps Foundation (CDLA 2.0)</span>
+        </div>
+    </footer>
+
+    <style>
+    .dl-country { margin-bottom:56px; padding-bottom:56px; border-bottom:1px solid var(--border-light); }
+    .dl-country:last-of-type { border-bottom:none; }
+    .dl-country-header { display:flex; align-items:center; gap:16px; margin-bottom:20px; flex-wrap:wrap; }
+    .dl-country-title  { font-size:1.3rem; font-weight:700; margin:0 0 2px; }
+    .dl-country-meta   { font-size:.82rem; color:var(--text-3); margin:0; }
+    .dl-country-stats  { margin-left:auto; display:flex; gap:20px; font-size:.83rem; color:var(--text-2); flex-wrap:wrap; align-items:center; }
+    .dl-country-stats strong { color:var(--text); }
+    .dl-cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
+    @media(max-width:640px){ .dl-cards{grid-template-columns:1fr;} }
+    .dl-card { display:flex; flex-direction:column; gap:0; padding:20px; border:1px solid var(--border); border-radius:var(--r); transition:box-shadow 0.15s; }
+    .dl-card:hover { box-shadow:var(--shadow-md); }
+    .dl-card-icon  { font-size:1.8rem; margin-bottom:12px; }
+    .dl-card-body  { flex:1; min-width:0; margin-bottom:16px; }
+    .dl-card-title { font-weight:700; font-size:.95rem; margin-bottom:4px; }
+    .dl-card-desc  { font-size:.8rem; color:var(--text-2); margin-bottom:8px; line-height:1.4; }
+    .dl-filename   { display:block; font-family:'Source Code Pro',monospace; font-size:.72rem; color:var(--text-3); background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:3px; padding:2px 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .dl-card-meta  { font-size:.78rem; color:var(--text-3); margin-bottom:10px; }
+    .dl-btn { display:inline-flex; align-items:center; justify-content:center; width:100%; padding:9px 16px; background:var(--accent); color:white; border-radius:var(--r); font-size:.85rem; font-weight:600; text-decoration:none; transition:background 0.13s; margin-top:auto; }
+    .dl-btn:hover { background:var(--accent-2); }
+    .dl-btn-secondary { background:white; color:var(--accent); border:1px solid var(--accent); }
+    .dl-btn-secondary:hover { background:var(--accent-light); }
+    </style>
+
+</body>
+</html>
+
+

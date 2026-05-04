@@ -1,0 +1,48 @@
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.venv*/
+.pytest_cache/
+*.egg-info/
+
+# ── Node ──────────────────────────────────────────────────────
+node_modules/
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Large data — never commit ─────────────────────────────────
+output/
+data/
+pbf/
+releases/
+*.pmtiles
+*.parquet
+*.osm.pbf
+*.osm
+*.hgt
+*.hgt.gz
+
+# ── Paper (internal research) ────────────────────────────────
+paper/
+
+# ── Internal/legacy viewer ────────────────────────────────────
+viewer_uk_canada/
+
+# ── Scripts (internal utilities) ─────────────────────────────
+scripts/
+download_all.py
+
+# ── IDE / tooling ─────────────────────────────────────────────
+.claude/
+.vscode/
+*.code-workspace
+
+# ── Misc ──────────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak

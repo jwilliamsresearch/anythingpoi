@@ -1,0 +1,11 @@
+duckdb>=1.0
+osmium>=4.0
+shapely>=2.0
+pandas>=2.0
+geopandas>=1.0
+h3>=4.0
+jellyfish>=1.0
+pyarrow>=14.0
+mercantile>=1.2
+mapbox-vector-tile>=2.0
+pmtiles>=3.0

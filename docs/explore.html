@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnythingPOI · Explore</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-brand">
+            <div style="position:relative;width:20px;height:24px;flex-shrink:0">
+                <svg width="20" height="24" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                    <path d="M10 0C4.48 0 0 4.48 0 10c0 7.5 10 14 10 14s10-6.5 10-14c0-5.52-4.48-10-10-10z" fill="var(--active-accent)"/>
+                </svg>
+                <img id="pin-flag-nav"
+                    src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/gb.svg"
+                    width="8" height="8"
+                    style="position:absolute;left:6px;top:6px;border-radius:50%;display:block"
+                    alt="">
+            </div>
+            <span class="site-brand-title">AnythingPOI</span>
+            <span class="site-brand-tag">Fused Open POI Dataset</span>
+        </a>
+
+        <div class="navbar-search" id="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="search-input" class="search-input"
+                placeholder="Search for a place&hellip;"
+                autocomplete="off" spellcheck="false" aria-label="Search locations">
+            <button class="search-clear" id="search-clear" hidden aria-label="Clear search">&times;</button>
+            <div class="search-results" id="search-results" hidden></div>
+        </div>
+
+        <div class="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html" class="active">Explore</a>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="methods.html">Methodology <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <a href="methods.html">Pipeline Methods</a>
+                    <a href="taxonomy.html">Taxonomy</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="release.html">Download <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dd-label">Aurora v0.1</div>
+                    <a href="release.html#germany">&#127465;&#127466; Germany</a>
+                    <a href="release.html#uk">&#127468;&#127463; United Kingdom</a>
+                    <a href="release.html#canada">&#127464;&#127462; Canada</a>
+                    <a href="release.html#turkey">🇹🇷 Türkiye</a>
+                    <a href="release.html#netherlands">&#127475;&#127473; Netherlands</a>
+                    <a href="release.html#australia">&#127462;&#127482; Australia</a>
+                    <div class="nav-dd-divider"></div>
+                    <a href="release.html">All releases &rarr;</a>
+                </div>
+            </div>
+            <a href="credits.html">Credits</a>
+        </div>
+    </nav>
+
+    <div id="map"></div>
+
+    <div id="loading-overlay" class="loading-overlay" hidden>
+        <div class="loading-spinner"></div>
+        <p class="loading-msg">Loading tile data&hellip;</p>
+    </div>
+
+    <aside class="right-panel" id="right-panel">
+
+        <div class="rp-section">
+            <div class="rp-hd">
+                <span class="rp-title">Datasets</span>
+            </div>
+            <div class="dataset-list" id="dataset-list"></div>
+        </div>
+
+        <div class="rp-section">
+            <div class="rp-title">Basemap</div>
+            <div class="seg-ctrl" role="group" aria-label="Basemap">
+                <button class="seg-btn active" data-basemap="map">Map</button>
+                <button class="seg-btn" data-basemap="dark">Dark</button>
+                <button class="seg-btn" data-basemap="satellite">Satellite</button>
+            </div>
+        </div>
+
+        <div class="rp-section">
+            <div class="rp-title">Data Source</div>
+            <div class="seg-ctrl" role="group" aria-label="Data source filter">
+                <button class="seg-btn active" data-source="all">All</button>
+                <button class="seg-btn" data-source="osm">OSM</button>
+                <button class="seg-btn" data-source="overture">Overture</button>
+            </div>
+        </div>
+
+        <div class="rp-section">
+            <div class="rp-hd">
+                <span class="rp-title">Confidence</span>
+                <code class="rp-badge" id="conf-val">&ge;&thinsp;0.30</code>
+            </div>
+            <div class="slider-wrap">
+                <div class="slider-bg"></div>
+                <div class="slider-fill" id="slider-fill"></div>
+                <input type="range" id="confidence-slider"
+                    min="0.1" max="0.9" step="0.05" value="0.3"
+                    aria-label="Minimum confidence threshold">
+            </div>
+            <div class="slider-ends">
+                <span>0.1 &mdash; Low</span>
+                <span>High &mdash; 0.9</span>
+            </div>
+        </div>
+
+        <div class="rp-section">
+            <div class="rp-title">Visualisation</div>
+            <label class="viz-row">
+                <input type="checkbox" id="viz-conf-size">
+                <span class="viz-icon">&#9678;</span>
+                <span class="viz-label">Size by confidence</span>
+            </label>
+            <label class="viz-row">
+                <input type="checkbox" id="viz-spray">
+                <span class="viz-icon">&#10024;</span>
+                <span class="viz-label">Spray can &mdash; soft edges</span>
+            </label>
+            <label class="viz-row">
+                <input type="checkbox" id="viz-conf-color">
+                <span class="viz-icon">&#9632;</span>
+                <span class="viz-label">Color by confidence</span>
+            </label>
+        </div>
+
+        <div class="rp-section rp-cats">
+            <div class="rp-hd">
+                <span class="rp-title">Categories</span>
+                <button class="text-btn" id="reset-cats-btn">Select all</button>
+            </div>
+            <div id="cat-tree" class="cat-tree" role="tree" aria-label="POI categories"></div>
+        </div>
+
+    </aside>
+
+    <div class="stats-bar" role="status" aria-live="polite">
+        <div class="stat-cell"><dt>Visible POIs</dt><dd id="stat-count">&ndash;</dd></div>
+        <div class="stat-sep"></div>
+        <div class="stat-cell"><dt>Avg. Confidence</dt><dd id="stat-avg">&ndash;</dd></div>
+        <div class="stat-sep"></div>
+        <div class="stat-cell"><dt>Region</dt><dd id="stat-region">&#127468;&#127463; United Kingdom</dd></div>
+    </div>
+
+    
+    <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+    <script type="module" src="map.js"></script>
+</body>
+</html>
+
+

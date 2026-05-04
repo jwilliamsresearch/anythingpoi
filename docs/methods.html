@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Methods &mdash; AnythingPOI</title>
+    <meta name="description" content="Technical methodology behind the AnythingPOI pipeline — ingestion, conflation, confidence scoring, and output formats.">
+    <link rel="stylesheet" href="site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-brand">
+            <svg width="18" height="22" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                <path d="M10 0C4.48 0 0 4.48 0 10c0 7.5 10 14 10 14s10-6.5 10-14c0-5.52-4.48-10-10-10z" fill="var(--accent)"/>
+                <circle cx="10" cy="10" r="4" fill="white"/>
+            </svg>
+            <span class="site-brand-title">AnythingPOI</span>
+            <span class="site-brand-tag">Fused Open POI Dataset</span>
+        </a>
+        <div class="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <div class="nav-dropdown active">
+                <a class="nav-dropdown-trigger active" href="methods.html">Methodology <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <a href="methods.html" class="active">Pipeline Methods</a>
+                    <a href="taxonomy.html">Taxonomy</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="release.html">Download <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dd-label">Aurora v0.1</div>
+                    <a href="release.html#germany">&#127465;&#127466; Germany</a>
+                    <a href="release.html#uk">&#127468;&#127463; United Kingdom</a>
+                    <a href="release.html#canada">&#127464;&#127462; Canada</a>
+                    <a href="release.html#turkey">🇹🇷 Türkiye</a>
+                    <a href="release.html#netherlands">&#127475;&#127473; Netherlands</a>
+                    <a href="release.html#australia">&#127462;&#127482; Australia</a>
+                    <div class="nav-dd-divider"></div>
+                    <a href="release.html">All releases &rarr;</a>
+                </div>
+            </div>
+            <a href="credits.html">Credits</a>
+            <a href="explore.html" class="btn-primary">Open Map &rarr;</a>
+        </div>
+    </nav>
+
+    <header class="taxonomy-header">
+        <div class="taxonomy-header-inner">
+            <div>
+                <p class="section-label" style="margin-bottom:4px;">Technical documentation</p>
+                <h1 class="section-title" style="margin:0;font-size:2.2rem;">Pipeline Methods</h1>
+                <p style="color:var(--text-2);margin-top:8px;font-size:1.05rem;max-width:600px;">
+                    A reproducible, open-source pipeline that ingests, conflates, scores, and tiles
+                    point-of-interest data from OpenStreetMap and Overture Maps.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="page-wrap">
+            <div class="methods-layout">
+
+                <!-- Sidebar TOC -->
+                <nav class="methods-toc" aria-label="On this page">
+                    <div class="methods-toc-title">On this page</div>
+                    <a href="#overview">Overview</a>
+                    <a href="#ingestion">1. Ingestion</a>
+                    <a href="#conflation">2. Conflation</a>
+                    <a href="#scoring">3. Confidence Scoring</a>
+                    <a href="#taxonomy">4. Taxonomy</a>
+                    <a href="#output">5. Output Formats</a>
+                    <a href="#limitations">Limitations</a>
+                </nav>
+
+                <!-- Main content -->
+                <div class="methods-body">
+
+                    <section id="overview">
+                        <h2 class="methods-h2">Overview</h2>
+                        <p>The AnythingPOI pipeline fuses point-of-interest records from two complementary open datasets into a single, clean, deduplicated output. OSM provides community-verified, often hand-tagged data with strong geographic fidelity; Overture provides commercial-scale data with rich attribute coverage. Neither source alone is sufficient &mdash; OSM has coverage gaps in commercial POIs; Overture lacks the granular tagging and community verification of OSM.</p>
+                        <p>The pipeline runs as a single Python process per region, with multiprocessing used for the OSM parse and confidence scoring stages. Runtime on a 16-core machine is approximately 2&ndash;4 hours for a full country.</p>
+                        <div class="method-pipeline-diagram">
+                            <div class="mpd-step">
+                                <div class="mpd-icon">&#8681;</div>
+                                <div class="mpd-label">OSM PBF<br><span>Geofabrik</span></div>
+                            </div>
+                            <div class="mpd-arrow">+</div>
+                            <div class="mpd-step">
+                                <div class="mpd-icon">&#8681;</div>
+                                <div class="mpd-label">Overture<br><span>S3 / DuckDB</span></div>
+                            </div>
+                            <div class="mpd-arrow">&rarr;</div>
+                            <div class="mpd-step mpd-step-highlight">
+                                <div class="mpd-icon">&#9906;</div>
+                                <div class="mpd-label">Conflate<br><span>H3 + Jaro-Winkler</span></div>
+                            </div>
+                            <div class="mpd-arrow">&rarr;</div>
+                            <div class="mpd-step mpd-step-highlight">
+                                <div class="mpd-icon">&#9733;</div>
+                                <div class="mpd-label">Score<br><span>0.01&ndash;0.99</span></div>
+                            </div>
+                            <div class="mpd-arrow">&rarr;</div>
+                            <div class="mpd-step">
+                                <div class="mpd-icon">&#128190;</div>
+                                <div class="mpd-label">GeoParquet<br>PMTiles</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="ingestion">
+                        <h2 class="methods-h2">1. Ingestion</h2>
+
+                        <h3 class="methods-h3">OSM</h3>
+                        <p>OSM PBF files are downloaded from <a href="https://download.geofabrik.de" target="_blank" rel="noopener">Geofabrik</a> and parsed with <strong>PyOsmium</strong> using a streaming handler. The handler accepts any feature with a <code>name</code> or <code>brand</code> tag and rejects features whose primary tag appears on a non-POI blocklist (highways, boundaries, routes, waterways, landuse, etc.).</p>
+                        <p>Way and relation geometries are resolved to centroids via the <code>WKBFactory</code> and Shapely. For large PBFs (&gt;1.5&thinsp;GB), the file is first clipped to the target bounding box using <strong>osmconvert</strong>, reducing parse time by 60&ndash;90%.</p>
+                        <p>Each extracted record carries: <code>osm_id</code>, <code>name</code>, <code>geometry type</code> (node/way/relation), contact attributes, and a raw <code>osm_category</code> tag (e.g. <code>amenity=restaurant</code>).</p>
+
+                        <h3 class="methods-h3">Overture Maps</h3>
+                        <p>Overture <em>places</em> data is fetched via <strong>DuckDB</strong> with the <code>httpfs</code> extension, querying directly from the public S3 release path. The bounding-box filter is pushed down into the Parquet predicate, pulling only rows within the target region. Pre-downloaded regional Parquet files are used for offline or high-throughput runs.</p>
+                        <p>Each Overture record carries: <code>overture_id</code>, <code>name</code>, primary and extended category strings, brand, address components, website, phone, and geometry (always a point).</p>
+
+                        <h3 class="methods-h3">Filtering</h3>
+                        <p>Both sources are filtered to named features only. OSM features are additionally filtered through the non-POI blocklist. Address-only nodes (features with <code>addr:*</code> tags but no POI primary key) are excluded. After extraction, both DataFrames are deduplicated by source ID.</p>
+                    </section>
+
+                    <section id="conflation">
+                        <h2 class="methods-h2">2. Conflation</h2>
+
+                        <h3 class="methods-h3">Spatial Blocking</h3>
+                        <p>All records are assigned an <strong>H3 index at resolution 11</strong> (~24&thinsp;m edge length, ~650&thinsp;m&#178; cell area). Rather than comparing all pairs globally &mdash; O(n&sup2;) and impractical at millions of records &mdash; candidates are compared only within the same H3 cell and its six immediate neighbours. This reduces the comparison space by four to five orders of magnitude while guaranteeing that any two features within ~150&thinsp;m of each other are compared.</p>
+
+                        <h3 class="methods-h3">Candidate Matching</h3>
+                        <p>For each OSM record, Overture candidates in the same H3 neighbourhood are ranked by a composite score:</p>
+                        <ol>
+                            <li><strong>Distance gate:</strong> Haversine distance &lt;50&thinsp;m (hard cutoff).</li>
+                            <li><strong>Category agreement:</strong> Both records must map to the same Tier-1 category under the taxonomy crosswalk.</li>
+                            <li><strong>Name similarity:</strong> Jaro&ndash;Winkler similarity &ge;0.85 on normalised names (lowercase, punctuation stripped, common stopwords removed).</li>
+                        </ol>
+                        <p>The highest-scoring Overture candidate above all three thresholds is taken as the match. Each Overture record can match at most one OSM record. Unmatched records from either source pass through as single-source POIs.</p>
+
+                        <h3 class="methods-h3">Attribute Merging</h3>
+                        <p>For matched pairs, attributes are merged with OSM values preferred for geographic fields (geometry, <code>opening_hours</code>, <code>wikidata</code>) and Overture values preferred for commercial fields (<code>website</code>, <code>phone</code>, <code>brand</code>, address components) when OSM values are absent.</p>
+                    </section>
+
+                    <section id="scoring">
+                        <h2 class="methods-h2">3. Confidence Scoring</h2>
+                        <p>Each POI receives a <strong>confidence score</strong> in [0.01, 0.99] quantifying the reliability of its identity and data quality. The score is additive from a base of 0.5 with positive and negative signals:</p>
+
+                        <table class="methods-table">
+                            <thead><tr><th>Signal</th><th>Direction</th><th>Delta</th><th>Rationale</th></tr></thead>
+                            <tbody>
+                                <tr><td>Dual-source (conflated)</td><td class="signal-pos">+</td><td>+0.05</td><td>Independent corroboration from two distinct datasets</td></tr>
+                                <tr><td>Wikidata QID present</td><td class="signal-pos">+</td><td>+0.15</td><td>Encyclopaedic entity verification; strongest single signal</td></tr>
+                                <tr><td>Website present</td><td class="signal-pos">+</td><td>+0.03</td><td>Indicates an established, findable entity</td></tr>
+                                <tr><td>Phone present</td><td class="signal-pos">+</td><td>+0.02</td><td>Operational contact information</td></tr>
+                                <tr><td>Street address present</td><td class="signal-pos">+</td><td>+0.02</td><td>Geocodable physical presence</td></tr>
+                                <tr><td>Opening hours present</td><td class="signal-pos">+</td><td>+0.02</td><td>Implies active business with maintained data</td></tr>
+                                <tr><td>OSM way/relation</td><td class="signal-pos">+</td><td>+0.03</td><td>Mapped polygon implies deliberate, verified feature</td></tr>
+                                <tr><td>Digit-only name</td><td class="signal-neg">&minus;</td><td>&minus;0.15</td><td>Strong indicator of placeholder or malformed data</td></tr>
+                                <tr><td>Very short name (&le;2 chars)</td><td class="signal-neg">&minus;</td><td>&minus;0.10</td><td>Likely incomplete data</td></tr>
+                                <tr><td>Name is URL</td><td class="signal-neg">&minus;</td><td>&minus;0.10</td><td>Data quality issue</td></tr>
+                            </tbody>
+                        </table>
+
+                        <p>Additionally, for conflated records, individual attribute match signals are recorded as boolean flags: <code>web_match</code>, <code>phone_match</code>, <code>st_match</code>, <code>house_match</code>, <code>pc_match</code>, <code>wiki_match</code>, <code>cuisine_match</code>. These drive the match quality breakdown visible in the explorer.</p>
+
+                        <div class="method-callout">
+                            <strong>Observed score distribution (Aurora v0.1):</strong> Mean 0.73, median 0.73, IQR 0.68&ndash;0.79.
+                            Only 0.2% of records score below 0.5; 15% score &ge;0.8. Wikidata QID is the dominant
+                            positive signal, present in 91&ndash;97% of conflated pairs across regions.
+                        </div>
+                    </section>
+
+                    <section id="taxonomy">
+                        <h2 class="methods-h2">4. Taxonomy</h2>
+                        <p>The taxonomy is a two-level classification system mapping raw source tags to a consistent hierarchy:</p>
+                        <ul>
+                            <li><strong>17 Tier-1 categories</strong> (e.g. Food &amp; Beverage, Healthcare, Transportation)</li>
+                            <li><strong>196 Tier-2 subcategories</strong> (e.g. Restaurant, Hospital, Bus Stop)</li>
+                            <li><strong>577 OSM rules</strong> mapping <code>key=value</code> tag pairs to Tier-2</li>
+                            <li><strong>1,539 Overture rules</strong> mapping Overture category strings to Tier-2</li>
+                        </ul>
+                        <p>Classification rules are applied in priority order. OSM features are matched against an ordered list of tag keys (<code>amenity</code>, <code>shop</code>, <code>tourism</code>, <code>leisure</code>, <code>office</code>, &hellip;); the first matching key&ndash;value pair determines the Tier-2 class. Features that match no rule are classified as <em>Other / Uncategorised</em> and recorded in the unclassified report for iterative taxonomy improvement.</p>
+                        <p>
+                            <a href="taxonomy.html" style="color:var(--accent-2);font-weight:600;text-decoration:none;">
+                                Explore the full taxonomy &rarr;
+                            </a>
+                        </p>
+                    </section>
+
+                    <section id="output">
+                        <h2 class="methods-h2">5. Output Formats</h2>
+
+                        <h3 class="methods-h3">Cloud-Optimised GeoParquet</h3>
+                        <p>The primary analytical output is a set of <strong>18 GeoParquet files</strong>, one per Tier-1 category (excluding Other/Uncategorised), written with Snappy compression and sorted by H3 cell for spatial locality. Each file contains 35 columns: geometry (WKB, EPSG:4326), source IDs, name, tier classification, contact attributes, address components, conflation metadata, and the confidence score.</p>
+                        <p>Files are compatible with GeoPandas, DuckDB, QGIS, and any GeoParquet-aware reader. The geometry column is annotated with GeoParquet 1.0 metadata.</p>
+
+                        <h3 class="methods-h3">PMTiles</h3>
+                        <p>A single <strong>PMTiles v3 archive</strong> is generated per region for web map delivery. POIs are tiled into four zoom-band source layers to balance data density and load performance:</p>
+                        <table class="methods-table">
+                            <thead><tr><th>Layer</th><th>Zoom range</th><th>Contents</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>national</code></td><td>z4&ndash;z6</td><td>Highest-confidence POIs only (&ge;0.7); major landmarks, airports, hospitals</td></tr>
+                                <tr><td><code>provincial</code></td><td>z7&ndash;z10</td><td>Regional POIs; confidence-filtered at each zoom</td></tr>
+                                <tr><td><code>city</code></td><td>z11&ndash;z13</td><td>Full city-scale data; all categories</td></tr>
+                                <tr><td><code>street</code></td><td>z14&ndash;z16</td><td>Complete dataset; all attributes included</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Each tile feature carries: <code>id</code>, <code>name</code>, <code>tier1</code>, <code>tier2</code>, <code>sources</code>, <code>confidence_score</code>, <code>website</code>, <code>phone</code>, <code>brand</code>, and <code>opening_hours</code>.</p>
+                    </section>
+
+                    <section id="limitations">
+                        <h2 class="methods-h2">Limitations</h2>
+                        <ul class="methods-list">
+                            <li><strong>Static snapshot:</strong> Each release is a point-in-time snapshot. OSM and Overture are live datasets; the fused output reflects the state at pipeline run time.</li>
+                            <li><strong>Conflation recall:</strong> The 50&thinsp;m distance gate and 0.85 name similarity threshold are conservative. Real-world duplicates with transliterated names, address-only matches, or large-polygon centroids may not be caught.</li>
+                            <li><strong>Taxonomy coverage:</strong> Features not matched by any rule fall into <em>Other / Uncategorised</em>. These are tracked in the per-region <code>unclassified_report.json</code> for iterative improvement.</li>
+                            <li><strong>Geometry type:</strong> All output records are points. For OSM ways/relations, the centroid is used. This means a large park or shopping centre is represented as a single point, not its footprint.</li>
+                            <li><strong>Address completeness:</strong> Address fields reflect what was present in source data. Coverage varies significantly by country and category (e.g. Parks &amp; Nature has ~42% street coverage vs. ~97% for Healthcare in Canada).</li>
+                            <li><strong>Language:</strong> Names are stored as-is from source data. No transliteration or translation is applied.</li>
+                        </ul>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>AnythingPOI &mdash; Aurora v0.1</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="methods.html">Methods</a>
+                <a href="taxonomy.html">Taxonomy</a>
+                <a href="release.html">Download</a>
+                <a href="credits.html">Credits</a>
+            </div>
+            <span>Data: &copy; OpenStreetMap contributors (ODbL) &middot; &copy; Overture Maps Foundation (CDLA 2.0)</span>
+        </div>
+    </footer>
+
+    <style>
+    .methods-layout {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 64px;
+        align-items: start;
+    }
+    @media (max-width: 768px) {
+        .methods-layout { grid-template-columns: 1fr; }
+        .methods-toc { display: none; }
+    }
+
+    .methods-toc {
+        position: sticky;
+        top: calc(var(--navbar-h) + 24px);
+        font-size: 0.85rem;
+    }
+    .methods-toc-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-3);
+        margin-bottom: 10px;
+    }
+    .methods-toc a {
+        display: block;
+        padding: 4px 0 4px 12px;
+        color: var(--text-2);
+        text-decoration: none;
+        border-left: 2px solid var(--border-light);
+        font-size: 0.84rem;
+        transition: all 0.12s;
+    }
+    .methods-toc a:hover { color: var(--accent-2); border-left-color: var(--accent-2); }
+
+    .methods-body section { margin-bottom: 56px; }
+    .methods-h2 {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+        margin: 0 0 16px;
+        padding-top: 8px;
+        border-top: 2px solid var(--border-light);
+    }
+    .methods-h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text);
+        margin: 24px 0 10px;
+    }
+    .methods-body p {
+        color: var(--text-2);
+        line-height: 1.7;
+        margin: 0 0 14px;
+    }
+    .methods-body code {
+        font-family: 'Source Code Pro', monospace;
+        font-size: 0.82em;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-light);
+        border-radius: 3px;
+        padding: 1px 5px;
+    }
+    .methods-body a { color: var(--accent-2); }
+
+    /* Pipeline diagram */
+    .method-pipeline-diagram {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-light);
+        border-radius: var(--r);
+        padding: 20px 24px;
+        margin: 24px 0;
+    }
+    .mpd-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        text-align: center;
+    }
+    .mpd-icon { font-size: 1.4rem; }
+    .mpd-label { font-size: 0.78rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .mpd-label span { font-size: 0.7rem; font-weight: 400; color: var(--text-3); }
+    .mpd-step-highlight .mpd-icon { filter: drop-shadow(0 0 6px var(--accent-2)); }
+    .mpd-arrow { font-size: 1.2rem; color: var(--text-3); font-weight: 300; }
+
+    /* Scoring table */
+    .methods-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+        margin: 16px 0 24px;
+    }
+    .methods-table th {
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-3);
+        border-bottom: 2px solid var(--border);
+        padding: 8px 12px 8px 0;
+    }
+    .methods-table td {
+        padding: 7px 12px 7px 0;
+        border-bottom: 1px solid var(--border-light);
+        color: var(--text-2);
+        vertical-align: top;
+    }
+    .methods-table td:first-child { color: var(--text); font-weight: 500; }
+    .signal-pos { color: #16a34a; font-weight: 700; }
+    .signal-neg { color: #dc2626; font-weight: 700; }
+
+    .method-callout {
+        background: var(--accent-light);
+        border-left: 3px solid var(--accent-2);
+        border-radius: 0 var(--r) var(--r) 0;
+        padding: 14px 18px;
+        font-size: 0.9rem;
+        color: var(--text-2);
+        margin: 20px 0;
+        line-height: 1.6;
+    }
+
+    .methods-list {
+        padding-left: 20px;
+        color: var(--text-2);
+        line-height: 1.7;
+    }
+    .methods-list li { margin-bottom: 10px; }
+    .methods-list strong { color: var(--text); }
+    </style>
+
+</body>
+</html>
+
+

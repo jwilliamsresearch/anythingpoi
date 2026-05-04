@@ -1,0 +1,447 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnythingPOI &mdash; Fused Open POI Dataset</title>
+    <meta name="description" content="A unified, confidence-scored point-of-interest dataset fusing OpenStreetMap and Overture Maps across 6 countries — 21M+ POIs, openly available.">
+    <link rel="stylesheet" href="site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-brand">
+            <svg width="18" height="22" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                <path d="M10 0C4.48 0 0 4.48 0 10c0 7.5 10 14 10 14s10-6.5 10-14c0-5.52-4.48-10-10-10z" fill="var(--accent)"/>
+                <circle cx="10" cy="10" r="4" fill="white"/>
+            </svg>
+            <span class="site-brand-title">AnythingPOI</span>
+            <span class="site-brand-tag">Fused Open POI Dataset</span>
+        </a>
+        <div class="site-nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="explore.html">Explore</a>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="methods.html">Methodology <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <a href="methods.html">Pipeline Methods</a>
+                    <a href="taxonomy.html">Taxonomy</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a class="nav-dropdown-trigger" href="release.html">Download <span class="nav-caret">&#9660;</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dd-label">Aurora v0.1</div>
+                    <a href="release.html#germany">&#127465;&#127466; Germany</a>
+                    <a href="release.html#uk">&#127468;&#127463; United Kingdom</a>
+                    <a href="release.html#canada">&#127464;&#127462; Canada</a>
+                    <a href="release.html#turkey">🇹🇷 Türkiye</a>
+                    <a href="release.html#netherlands">&#127475;&#127473; Netherlands</a>
+                    <a href="release.html#australia">&#127462;&#127482; Australia</a>
+                    <div class="nav-dd-divider"></div>
+                    <a href="release.html">All releases &rarr;</a>
+                </div>
+            </div>
+            <a href="credits.html">Credits</a>
+            <a href="explore.html" class="btn-primary">Open Map &rarr;</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-eyebrow">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.5"/>
+                <circle cx="6" cy="6" r="2" fill="white"/>
+            </svg>
+            Open Data &middot; OSM + Overture Maps
+        </div>
+        <h1 class="hero-title">AnythingPOI</h1>
+        <p class="hero-sub">
+            A fused, confidence-scored point-of-interest dataset combining
+            OpenStreetMap and Overture Maps. Deduplicated, classified, and
+            openly available across multiple countries.
+        </p>
+        <div class="hero-actions">
+            <a href="explore.html" class="btn btn-white">Explore the map &rarr;</a>
+            <a href="taxonomy.html" class="btn btn-outline-white">View taxonomy</a>
+        </div>
+    </section>
+
+    <div class="stats-band">
+        <div class="stats-band-inner">
+            <div class="stat-block">
+                <div class="stat-block-num" id="sb-total">23M+</div>
+                <div class="stat-block-label">Total POIs</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block-num" id="sb-regions">7</div>
+                <div class="stat-block-label">Countries processed</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block-num" id="sb-conflated">503k</div>
+                <div class="stat-block-label">Cross-source matches</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block-num" id="sb-confidence">0.73</div>
+                <div class="stat-block-label">Mean confidence score</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block-num" id="sb-wikidata">93%</div>
+                <div class="stat-block-label">Wikidata match rate</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block-num" id="sb-rules">2,116</div>
+                <div class="stat-block-label">Classification rules</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="page-wrap">
+            <p class="section-label">About the project</p>
+            <h2 class="section-title">What is AnythingPOI?</h2>
+            <p class="section-body">
+                AnythingPOI is an open-pipeline project that fuses point-of-interest records
+                from <strong>OpenStreetMap</strong> and the <strong>Overture Maps Foundation</strong>
+                into a single, clean, deduplicated dataset. Each record carries a confidence score
+                derived from source overlap, attribute richness, and spatial uniqueness.
+            </p>
+            <p class="section-body">
+                The project is reproducible: the full pipeline &mdash; ingestion, conflation, scoring,
+                and tile generation &mdash; runs from open source code and public data. No proprietary
+                services. No API keys for the core data.
+            </p>
+
+            <h3 style="font-size:1.1rem;font-weight:700;color:var(--text);margin:40px 0 20px;">How it works</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-img"><img src="img/step_ingest.png" alt="Ingest"></div>
+                    <div class="step-title">Ingest</div>
+                    <p class="step-body">OSM PBF files are downloaded from Geofabrik and parsed with PyOsmium. Overture Maps data is queried via DuckDB directly from the S3 release.</p>
+                    <div class="step-tech">
+                        <span class="tech-tag">PyOsmium</span>
+                        <span class="tech-tag">DuckDB</span>
+                        <span class="tech-tag">Geofabrik</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-img"><img src="img/step_conflate.png" alt="Conflate"></div>
+                    <div class="step-title">Conflate</div>
+                    <p class="step-body">POIs are spatially indexed using H3 resolution-11 hexagons (~24&thinsp;m edge). Candidates are matched on category agreement and Jaro&ndash;Winkler name similarity.</p>
+                    <div class="step-tech">
+                        <span class="tech-tag">H3 r11</span>
+                        <span class="tech-tag">Jaro&ndash;Winkler</span>
+                        <span class="tech-tag">Haversine &lt;50&thinsp;m</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-img"><img src="img/step_score.png" alt="Score"></div>
+                    <div class="step-title">Score</div>
+                    <p class="step-body">Each POI receives a confidence score (0.01&ndash;0.99). Positive signals include dual-source verification, Wikidata linkage, and contact data richness.</p>
+                    <div class="step-tech">
+                        <span class="tech-tag">Dual-source +0.05</span>
+                        <span class="tech-tag">Wikidata +0.15</span>
+                        <span class="tech-tag">Digit-only &minus;0.15</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-img"><img src="img/step_tile.png" alt="Tile"></div>
+                    <div class="step-title">Tile</div>
+                    <p class="step-body">Output is written as PMTiles v3 (zoom 4&ndash;16) and Cloud-Optimised GeoParquet partitioned by Tier-1 category for downstream use.</p>
+                    <div class="step-tech">
+                        <span class="tech-tag">PMTiles v3</span>
+                        <span class="tech-tag">GeoParquet</span>
+                        <span class="tech-tag">MVT z4&ndash;z16</span>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top:24px;">
+                <a href="methods.html" style="color:var(--accent-2);font-weight:600;text-decoration:none;">
+                    Read the full methodology &rarr;
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="page-wrap">
+            <p class="section-label">Coverage</p>
+            <h2 class="section-title">Datasets</h2>
+            <p class="section-body">
+                The pipeline is region-agnostic. Any area with OSM PBF coverage and an
+                Overture Maps bounding box can be processed. Current and planned regions:
+            </p>
+            <div class="card-grid">
+
+                <div class="card">
+                    <div class="card-flag"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/de.svg" width="36" height="36" alt="Germany"></div>
+                    <div class="card-title">Germany</div>
+                    <div class="card-meta">Full country &mdash; OSM + Overture</div>
+                    <div class="card-stats">
+                        <div class="card-stat-row"><span>Total POIs</span><strong>6,763,796</strong></div>
+                        <div class="card-stat-row"><span>Conflated</span><strong>213,532</strong></div>
+                        <div class="card-stat-row"><span>OSM only</span><strong>2,420,344</strong></div>
+                        <div class="card-stat-row"><span>Overture only</span><strong>4,129,920</strong></div>
+                    </div>
+                    <div class="card-highlight">Highest conflation rate &mdash; 3.2% matched across sources</div>
+                    <div class="card-source-bar">
+                        <div class="csb-osm"  style="width:35.8%"></div>
+                        <div class="csb-both" style="width:3.2%"></div>
+                        <div class="csb-ov"   style="width:61.0%"></div>
+                    </div>
+                    <div class="card-source-legend">
+                        <span><i class="csb-dot csb-dot-osm"></i>OSM 35.8%</span>
+                        <span><i class="csb-dot csb-dot-both"></i>Conflated 3.2%</span>
+                        <span><i class="csb-dot csb-dot-ov"></i>Overture 61.0%</span>
+                    </div>
+                    <span class="card-badge badge-available">Available</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-flag"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/ca.svg" width="36" height="36" alt="Canada"></div>
+                    <div class="card-title">Canada</div>
+                    <div class="card-meta">Full country &mdash; OSM + Overture</div>
+                    <div class="card-stats">
+                        <div class="card-stat-row"><span>Total POIs</span><strong>5,565,256</strong></div>
+                        <div class="card-stat-row"><span>Conflated</span><strong>75,405</strong></div>
+                        <div class="card-stat-row"><span>OSM only</span><strong>451,872</strong></div>
+                        <div class="card-stat-row"><span>Overture only</span><strong>5,037,979</strong></div>
+                    </div>
+                    <div class="card-highlight">Professional &amp; Business is the largest category at 942k POIs</div>
+                    <div class="card-source-bar">
+                        <div class="csb-osm"  style="width:8.1%"></div>
+                        <div class="csb-both" style="width:1.4%"></div>
+                        <div class="csb-ov"   style="width:90.5%"></div>
+                    </div>
+                    <div class="card-source-legend">
+                        <span><i class="csb-dot csb-dot-osm"></i>OSM 8.1%</span>
+                        <span><i class="csb-dot csb-dot-both"></i>Conflated 1.4%</span>
+                        <span><i class="csb-dot csb-dot-ov"></i>Overture 90.5%</span>
+                    </div>
+                    <span class="card-badge badge-available">Available</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-flag"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/gb.svg" width="36" height="36" alt="United Kingdom"></div>
+                    <div class="card-title">United Kingdom</div>
+                    <div class="card-meta">Great Britain &mdash; OSM + Overture</div>
+                    <div class="card-stats">
+                        <div class="card-stat-row"><span>Total POIs</span><strong>4,622,174</strong></div>
+                        <div class="card-stat-row"><span>Conflated</span><strong>122,517</strong></div>
+                        <div class="card-stat-row"><span>OSM only</span><strong>947,908</strong></div>
+                        <div class="card-stat-row"><span>Overture only</span><strong>3,551,749</strong></div>
+                    </div>
+                    <div class="card-highlight">Richest OSM coverage &mdash; 20.5% of POIs from community mapping</div>
+                    <div class="card-source-bar">
+                        <div class="csb-osm"  style="width:20.5%"></div>
+                        <div class="csb-both" style="width:2.7%"></div>
+                        <div class="csb-ov"   style="width:76.8%"></div>
+                    </div>
+                    <div class="card-source-legend">
+                        <span><i class="csb-dot csb-dot-osm"></i>OSM 20.5%</span>
+                        <span><i class="csb-dot csb-dot-both"></i>Conflated 2.7%</span>
+                        <span><i class="csb-dot csb-dot-ov"></i>Overture 76.8%</span>
+                    </div>
+                    <span class="card-badge badge-available">Available</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-flag"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/tr.svg" width="36" height="36" alt="Türkiye"></div>
+                    <div class="card-title">Türkiye</div>
+                    <div class="card-meta">Full country &mdash; OSM + Overture</div>
+                    <div class="card-stats">
+                        <div class="card-stat-row"><span>Total POIs</span><strong>2,201,304</strong></div>
+                        <div class="card-stat-row"><span>Conflated</span><strong>30,895</strong></div>
+                        <div class="card-stat-row"><span>OSM only</span><strong>306,263</strong></div>
+                        <div class="card-stat-row"><span>Overture only</span><strong>1,864,146</strong></div>
+                    </div>
+                    <div class="card-highlight">80k accommodation POIs &mdash; highest relative to country size</div>
+                    <div class="card-source-bar">
+                        <div class="csb-osm"  style="width:13.9%"></div>
+                        <div class="csb-both" style="width:1.4%"></div>
+                        <div class="csb-ov"   style="width:84.7%"></div>
+                    </div>
+                    <div class="card-source-legend">
+                        <span><i class="csb-dot csb-dot-osm"></i>OSM 13.9%</span>
+                        <span><i class="csb-dot csb-dot-both"></i>Conflated 1.4%</span>
+                        <span><i class="csb-dot csb-dot-ov"></i>Overture 84.7%</span>
+                    </div>
+                    <span class="card-badge badge-available">Available</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-flag"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/nl.svg" width="36" height="36" alt="Netherlands"></div>
+                    <div class="card-title">Netherlands</div>
+                    <div class="card-meta">Full country &mdash; OSM + Overture</div>
+                    <div class="card-stats">
+                        <div class="card-stat-row"><span>Total POIs</span><strong>1,782,538</strong></div>
+                        <div class="card-stat-row"><span>Conflated</span><strong>50,768</strong></div>
+                        <div class="card-stat-row"><span>OSM only</span><strong>280,707</strong></div>
+                        <div class="card-stat-row"><span>Overture only</span><strong>1,451,063</strong></div>
+                    </div>
+                    <div class="card-highlight">79.7% postcode match rate &mdash; highest address verification of any region</div>
+                    <div class="card-source-bar">
+                        <div class="csb-osm"  style="width:15.8%"></div>
+                        <div class="csb-both" style="width:2.8%"></div>
+                        <div class="csb-ov"   style="width:81.4%"></div>
+                    </div>
+                    <div class="card-source-legend">
+                        <span><i class="csb-dot csb-dot-osm"></i>OSM 15.8%</span>
+                        <span><i class="csb-dot csb-dot-both"></i>Conflated 2.8%</span>
+                        <span><i class="csb-dot csb-dot-ov"></i>Overture 81.4%</span>
+                    </div>
+                    <span class="card-badge badge-available">Available</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-flag"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/au.svg" width="36" height="36" alt="Australia"></div>
+                    <div class="card-title">Australia</div>
+                    <div class="card-meta">Full country &mdash; OSM + Overture</div>
+                    <div class="card-stats">
+                        <div class="card-stat-row"><span>Total POIs</span><strong>1,735,980</strong></div>
+                        <div class="card-stat-row"><span>Conflated</span><strong>51,636</strong></div>
+                        <div class="card-stat-row"><span>OSM only</span><strong>320,149</strong></div>
+                        <div class="card-stat-row"><span>Overture only</span><strong>1,364,195</strong></div>
+                    </div>
+                    <div class="card-highlight">Largest category: Professional &amp; Business at 267k POIs</div>
+                    <div class="card-source-bar">
+                        <div class="csb-osm"  style="width:18.4%"></div>
+                        <div class="csb-both" style="width:3.0%"></div>
+                        <div class="csb-ov"   style="width:78.6%"></div>
+                    </div>
+                    <div class="card-source-legend">
+                        <span><i class="csb-dot csb-dot-osm"></i>OSM 18.4%</span>
+                        <span><i class="csb-dot csb-dot-both"></i>Conflated 3.0%</span>
+                        <span><i class="csb-dot csb-dot-ov"></i>Overture 78.6%</span>
+                    </div>
+                    <span class="card-badge badge-available">Available</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="page-wrap">
+            <p class="section-label">Upstream data</p>
+            <h2 class="section-title">Data Sources</h2>
+            <p class="section-body">AnythingPOI builds on two major open geospatial datasets, with encyclopaedic verification from Wikidata.</p>
+            <div class="source-grid">
+                <div class="source-card">
+                    <div class="source-tag">Primary &middot; OSM</div>
+                    <div class="source-name">OpenStreetMap</div>
+                    <div class="source-desc">Community-maintained global geographic database. POIs extracted from PBF dumps via PyOsmium covering nodes, ways, and relations.</div>
+                    <div style="margin-top:auto;padding-top:10px">
+                        <span class="tech-tag">&copy; OpenStreetMap contributors</span>
+                        <span class="tech-tag" style="margin-top:4px">ODbL</span>
+                    </div>
+                </div>
+                <div class="source-card">
+                    <div class="source-tag">Primary &middot; Overture</div>
+                    <div class="source-name">Overture Maps Foundation</div>
+                    <div class="source-desc">Consortium-backed dataset from Meta, Microsoft, Amazon, and TomTom. Queried via DuckDB from public S3 releases.</div>
+                    <div style="margin-top:auto;padding-top:10px">
+                        <span class="tech-tag">&copy; Overture Maps Foundation</span>
+                        <span class="tech-tag" style="margin-top:4px">CDLA Permissive 2.0</span>
+                    </div>
+                </div>
+                <div class="source-card">
+                    <div class="source-tag">Verification &middot; Wikidata</div>
+                    <div class="source-name">Wikidata</div>
+                    <div class="source-desc">QID links in OSM and Overture records are used as a high-confidence verification signal (+0.15 to confidence score). ~93% hit rate on matched pairs.</div>
+                    <div style="margin-top:auto;padding-top:10px">
+                        <span class="tech-tag">&copy; Wikidata contributors</span>
+                        <span class="tech-tag" style="margin-top:4px">CC0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="page-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;">
+            <div>
+                <p class="section-label">Classification</p>
+                <h2 class="section-title" style="margin-bottom:8px;">17 categories &middot; 196 subcategories</h2>
+                <p style="color:var(--text-2);max-width:480px;margin:0 0 24px;">
+                    A two-level taxonomy maps 2,116 OSM tag rules and Overture category
+                    strings into a consistent hierarchy, iteratively maintained and openly tracked.
+                </p>
+                <a href="taxonomy.html" class="btn" style="background:var(--accent);color:white;border-color:var(--accent);">
+                    View full taxonomy &rarr;
+                </a>
+            </div>
+            <div id="tax-preview" style="display:flex;flex-wrap:wrap;gap:6px;max-width:420px;"></div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>AnythingPOI &mdash; Aurora v0.1</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="methods.html">Methods</a>
+                <a href="taxonomy.html">Taxonomy</a>
+                <a href="release.html">Download</a>
+                <a href="credits.html">Credits</a>
+            </div>
+            <span>Data: &copy; OpenStreetMap contributors (ODbL) &middot; &copy; Overture Maps Foundation (CDLA 2.0)</span>
+        </div>
+    </footer>
+
+    <style>
+    .card-highlight { font-size:.78rem; color:var(--accent-2); font-weight:500; margin:8px 0 10px; line-height:1.4; }
+    .card-source-bar { display:flex; height:6px; border-radius:3px; overflow:hidden; margin-bottom:6px; gap:1px; }
+    .csb-osm  { background:#D95F02; }
+    .csb-both { background:#2CA02C; }
+    .csb-ov   { background:#1B6CA8; }
+    .card-source-legend { display:flex; gap:10px; font-size:.72rem; color:var(--text-2); margin-bottom:10px; flex-wrap:wrap; }
+    .card-source-legend span { display:flex; align-items:center; gap:4px; }
+    .csb-dot { display:inline-block; width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+    .csb-dot-osm  { background:#D95F02; }
+    .csb-dot-both { background:#2CA02C; }
+    .csb-dot-ov   { background:#1B6CA8; }
+    </style>
+
+    <script>
+    const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? Math.round(n/1e3)+'k' : n.toLocaleString();
+
+    Promise.all([
+        fetch('/paper/output/stats/all_stats.json').then(r => r.json()).catch(() => null),
+        fetch('/taxonomy.json').then(r => r.json()).catch(() => null),
+    ]).then(([stats, tax]) => {
+        if (stats) {
+            const regions = Object.keys(stats).filter(k => k !== 'taxonomy' && k !== 'toronto');
+            const total     = regions.reduce((s, r) => s + stats[r].totals.total, 0);
+            const conflated = regions.reduce((s, r) => s + stats[r].totals.conflated, 0);
+            let wSum = 0, wN = 0;
+            regions.forEach(r => { const c = stats[r].confidence; if (c?.n) { wSum += c.mean * c.n; wN += c.n; }});
+            let wkSum = 0, wkN = 0;
+            regions.forEach(r => { const ms = stats[r].match_signals, n = stats[r].totals.conflated; if (ms && n) { wkSum += ms.wiki_match * n; wkN += n; }});
+            const taxBlock = stats.taxonomy || {};
+            document.getElementById('sb-total').textContent      = fmt(total);
+            document.getElementById('sb-regions').textContent    = regions.length;
+            document.getElementById('sb-conflated').textContent  = fmt(conflated);
+            document.getElementById('sb-confidence').textContent = wN ? (wSum/wN).toFixed(3) : '0.73';
+            document.getElementById('sb-wikidata').textContent   = wkN ? Math.round(wkSum/wkN)+'%' : '93%';
+            document.getElementById('sb-rules').textContent      = taxBlock.osm_rules ? (taxBlock.osm_rules + taxBlock.overture_rules).toLocaleString() : '2,116';
+        }
+        if (tax) {
+            const preview = document.getElementById('tax-preview');
+            Object.entries(tax.taxonomy).forEach(([t1, info]) => {
+                const chip = document.createElement('span');
+                chip.style.cssText = `display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:.78rem;font-weight:500;background:${info.color}18;color:${info.color};border:1px solid ${info.color}44;`;
+                chip.innerHTML = `<span style="width:7px;height:7px;border-radius:50%;background:${info.color};display:inline-block"></span>${t1}`;
+                preview.appendChild(chip);
+            });
+        }
+    });
+    </script>
+</body>
+</html>
+
+
