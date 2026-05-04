@@ -1,0 +1,1625 @@
+{
+  "generated": "2026-05-02T11:58:18.147603+00:00",
+  "stats": {
+    "osm_rules": 577,
+    "overture_rules": 1539,
+    "tier1_count": 17,
+    "tier2_count": 196,
+    "discrepancies": []
+  },
+  "taxonomy": {
+    "Accommodation": {
+      "tier2": {
+        "Bed & Breakfast": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Campground": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 2
+        },
+        "Caravan Park": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 1
+        },
+        "Guest House": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 1
+        },
+        "Hostel": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Hotel": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 5
+        },
+        "Motel": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Resort": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 3
+        },
+        "Self-Catering": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 2
+        },
+        "Serviced Apartment": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 3
+        }
+      },
+      "color": "#cc5500"
+    },
+    "Community": {
+      "tier2": {
+        "Animal Shelter": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Cemetery": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 4
+        },
+        "Charity & Aid": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 12
+        },
+        "City": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 0
+        },
+        "Community Center": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 10,
+          "overture_rules": 5
+        },
+        "Neighborhood": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 0
+        },
+        "Other Amenity": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Place of Worship": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 20
+        },
+        "Social Services": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 10
+        },
+        "Town": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 0
+        },
+        "Village": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 0
+        }
+      },
+      "color": "#6633aa"
+    },
+    "Culture & History": {
+      "tier2": {
+        "Archaeological Site": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 0
+        },
+        "Art Gallery": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 2
+        },
+        "Historic Monument": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 14,
+          "overture_rules": 0
+        },
+        "Landmark": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 8,
+          "overture_rules": 12
+        },
+        "Museum": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 8
+        }
+      },
+      "color": "#885500"
+    },
+    "Education": {
+      "tier2": {
+        "College": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Educational Institution": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 8
+        },
+        "Kindergarten": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 2
+        },
+        "Library": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 1
+        },
+        "School": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 6,
+          "overture_rules": 14
+        },
+        "Training & Tutoring": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 9
+        },
+        "University": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 2
+        },
+        "Vocational School": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 13
+        }
+      },
+      "color": "#007777"
+    },
+    "Entertainment": {
+      "tier2": {
+        "Arcade & Games": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 5
+        },
+        "Arts Center": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 9
+        },
+        "Betting & Gambling": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Bowling Alley": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 1
+        },
+        "Casino": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 7,
+          "overture_rules": 3
+        },
+        "Cinema": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 3
+        },
+        "Conference Center": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 3
+        },
+        "Theatre": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 15
+        }
+      },
+      "color": "#cc1133"
+    },
+    "Finance": {
+      "tier2": {
+        "ATM": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Bank": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 4
+        },
+        "Currency Exchange": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Financial Services": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 6,
+          "overture_rules": 10
+        },
+        "Insurance": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 5
+        },
+        "Investment": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 5
+        },
+        "Loans & Credit": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 8
+        }
+      },
+      "color": "#007744"
+    },
+    "Food & Beverage": {
+      "tier2": {
+        "Asian Restaurant": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 19
+        },
+        "Bakery": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 7
+        },
+        "Brewery / Winery": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 3
+        },
+        "Cafe": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 16
+        },
+        "Catering": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Cocktail Bar": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 8
+        },
+        "Fast Food": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 10
+        },
+        "Latin & Caribbean Restaurant": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 18
+        },
+        "Middle Eastern & African Restaurant": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 16
+        },
+        "Nightclub": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Pub / Bar": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 11
+        },
+        "Restaurant": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 72
+        },
+        "Specialty Food": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 13,
+          "overture_rules": 18
+        }
+      },
+      "color": "#cc2200"
+    },
+    "Government": {
+      "tier2": {
+        "Courthouse": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Embassy": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 1
+        },
+        "Fire Station": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 5
+        },
+        "Government Office": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 5
+        },
+        "Police Station": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 3
+        },
+        "Post Office": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 1
+        },
+        "Public Services": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 11
+        }
+      },
+      "color": "#4444bb"
+    },
+    "Healthcare": {
+      "tier2": {
+        "Allied Health": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 7,
+          "overture_rules": 15
+        },
+        "Care Home": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Clinic": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 9,
+          "overture_rules": 68
+        },
+        "Dentist": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 8
+        },
+        "Hospital": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 7
+        },
+        "Medical Specialist": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 15
+        },
+        "Mental Health": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 8
+        },
+        "Optician": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 3
+        },
+        "Pharmacy": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 5
+        },
+        "Veterinary": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 3
+        }
+      },
+      "color": "#cc7700"
+    },
+    "Infrastructure": {
+      "tier2": {
+        "Auto Repair": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 19
+        },
+        "Auto Services": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 13
+        },
+        "Logistics": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 9,
+          "overture_rules": 13
+        },
+        "Moving & Storage": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 6
+        },
+        "Security": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 3
+        },
+        "Utilities": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 16,
+          "overture_rules": 17
+        },
+        "Waste & Recycling": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 6
+        }
+      },
+      "color": "#334455"
+    },
+    "Parks & Nature": {
+      "tier2": {
+        "Beach": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 1
+        },
+        "Farm": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 9
+        },
+        "Garden": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 3
+        },
+        "Landform": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 11,
+          "overture_rules": 2
+        },
+        "Natural Feature": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 18,
+          "overture_rules": 7
+        },
+        "Nature Reserve": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 5
+        },
+        "Park": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 6
+        },
+        "Playground": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Water Feature": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 0
+        }
+      },
+      "color": "#228833"
+    },
+    "Professional & Business": {
+      "tier2": {
+        "Agriculture": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 16
+        },
+        "Business Services": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 9,
+          "overture_rules": 46
+        },
+        "Construction": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 24
+        },
+        "Consultancy": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 13
+        },
+        "Event Services": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 9
+        },
+        "Industrial": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 58
+        },
+        "Landscaping": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 8
+        },
+        "Legal Services": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 33
+        },
+        "Manufacturing": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 28
+        },
+        "Marketing": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 16
+        },
+        "Media": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 21
+        },
+        "Non-Profit": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 8
+        },
+        "Office": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 6
+        },
+        "Professional Office": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 6,
+          "overture_rules": 16
+        },
+        "Real Estate": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 6,
+          "overture_rules": 14
+        },
+        "Recruitment": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 1
+        },
+        "Technology": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 17
+        },
+        "Trades & Construction": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 16,
+          "overture_rules": 11
+        }
+      },
+      "color": "#113388"
+    },
+    "Retail": {
+      "tier2": {
+        "Auto Parts": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 3
+        },
+        "Big Box & Supermarket": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 1
+        },
+        "Bike Shop": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Bookstore": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 4
+        },
+        "Building Materials": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 6
+        },
+        "Car Dealership": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 16
+        },
+        "Clothing": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 19
+        },
+        "Commercial Area": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 0
+        },
+        "Convenience": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 6,
+          "overture_rules": 4
+        },
+        "Department Store": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Electronics": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 8,
+          "overture_rules": 11
+        },
+        "Fashion & Apparel": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 16
+        },
+        "Florist": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 3
+        },
+        "Furniture": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 0
+        },
+        "Garden Center": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "General Retail": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 6
+        },
+        "Gift Shop": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Hardware Store": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 8
+        },
+        "Health & Beauty": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 4
+        },
+        "Hobbies & Crafts": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 10,
+          "overture_rules": 7
+        },
+        "Home & Furniture": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 13,
+          "overture_rules": 25
+        },
+        "Jewelry": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 2
+        },
+        "Liquor Store": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 3
+        },
+        "Market": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 6
+        },
+        "Mobile Phones": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Music": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 3
+        },
+        "Office Supplies": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 1
+        },
+        "Other Retail": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 26,
+          "overture_rules": 3
+        },
+        "Pet Store": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 3
+        },
+        "Shopping Mall": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Smoke Shop": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 2
+        },
+        "Specialty Retail": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 9,
+          "overture_rules": 23
+        },
+        "Sporting Goods": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 15
+        },
+        "Stationery": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Supermarket": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 8
+        },
+        "Toy Store": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        }
+      },
+      "color": "#0055aa"
+    },
+    "Services": {
+      "tier2": {
+        "Beauty Salon": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 2
+        },
+        "Beauty Treatments": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 14
+        },
+        "Business Office": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 1
+        },
+        "Hair Salon": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 9
+        },
+        "Home Improvement": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 20
+        },
+        "Laundry": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 3
+        },
+        "Maintenance": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 7,
+          "overture_rules": 17
+        },
+        "Personal Care": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 18
+        },
+        "Pet Care": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 11
+        },
+        "Professional Services": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 2
+        },
+        "Repair Services": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 10
+        },
+        "Spa & Wellness": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 12
+        },
+        "Travel Agency": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 3
+        }
+      },
+      "color": "#009955"
+    },
+    "Sports & Fitness": {
+      "tier2": {
+        "Equestrian": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 3
+        },
+        "Golf Course": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 7
+        },
+        "Gym": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 5,
+          "overture_rules": 9
+        },
+        "Ice Rink": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 4
+        },
+        "Martial Arts": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 8
+        },
+        "Outdoor Recreation": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 14
+        },
+        "Recreation": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 3,
+          "overture_rules": 6
+        },
+        "Sports Center": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 8
+        },
+        "Sports Club": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 10
+        },
+        "Sports Field": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 10
+        },
+        "Stadium": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 12
+        },
+        "Swimming Pool": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Yoga & Pilates": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 4
+        }
+      },
+      "color": "#aa2266"
+    },
+    "Tourism & Recreation": {
+      "tier2": {
+        "Aquarium": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Attraction": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 7,
+          "overture_rules": 7
+        },
+        "Theme Park": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Tourist Information": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 4
+        },
+        "Tours & Activities": {
+          "sources": [
+            "overture"
+          ],
+          "osm_rules": 0,
+          "overture_rules": 9
+        },
+        "Viewpoint": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Zoo": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 2
+        }
+      },
+      "color": "#9911cc"
+    },
+    "Transportation": {
+      "tier2": {
+        "Airport": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 3
+        },
+        "Bus Stop": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 0
+        },
+        "EV Charging": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Entrance": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 0
+        },
+        "Ferry Terminal": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Gas Station": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 2
+        },
+        "Marina": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Parking": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 2
+        },
+        "Rental Service": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 4,
+          "overture_rules": 16
+        },
+        "Rest Area": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 2,
+          "overture_rules": 1
+        },
+        "Taxi": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 1
+        },
+        "Transit Hub": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 9,
+          "overture_rules": 7
+        },
+        "Transit Infrastructure": {
+          "sources": [
+            "osm"
+          ],
+          "osm_rules": 1,
+          "overture_rules": 0
+        },
+        "Transit Station": {
+          "sources": [
+            "osm",
+            "overture"
+          ],
+          "osm_rules": 9,
+          "overture_rules": 7
+        }
+      },
+      "color": "#445566"
+    }
+  }
+}

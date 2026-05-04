@@ -196,7 +196,7 @@ body {
 /* ── Hero ────────────────────────────────────────────────────── */
 .hero {
     position: relative;
-    background-image: url('../paper/output/cover/atpoi_cover.jpg');
+    background-image: url('img/cover.jpg');
     background-size: cover;
     background-position: center 40%;
     color: white;

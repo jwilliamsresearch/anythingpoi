@@ -108,7 +108,7 @@
     const tooltip = document.getElementById('tax-tooltip');
 
     async function main() {
-        const data = await fetch('/taxonomy.json').then(r => r.json());
+        const data = await fetch('taxonomy.json').then(r => r.json());
         const { taxonomy, stats } = data;
 
         // Live counts
