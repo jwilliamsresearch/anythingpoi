@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnythingPOI: 15.5 million places in six countries</title>
+  <meta name="description" content="A dataset of 15.5 million places in six countries, made by joining OpenStreetMap and Overture Maps.">
+  <link rel="canonical" href="https://jwilliamsresearch.github.io/anythingpoi/">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta property="og:title" content="AnythingPOI: 15.5 million places in six countries">
+  <meta property="og:description" content="A dataset of 15.5 million places in six countries, made by joining OpenStreetMap and Overture Maps.">
+  <meta property="og:url" content="https://jwilliamsresearch.github.io/anythingpoi/">
+  <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="28" height="28">AnythingPOI</a>
+    <a href="index.html" aria-current=page>About</a>
+    <a href="explore.html">Map</a>
+    <a href="methods.html">Method</a>
+    <a href="taxonomy.html">Categories</a>
+    <a href="index.html#download">Files</a>
+  </header>
+  <main>
+    <div class="field">
+      <div class="wrap hero">
+        <div>
+          <h1>15.5 million places from two open maps</h1>
+          <p>AnythingPOI joins two open maps, OpenStreetMap and Overture Maps, into one dataset, and records why each pair of records was joined. It covers six countries, and focuses on bricks-and-mortar places.</p>
+          <div class="actions"><a class="btn main" href="explore.html">See it on a map</a><a class="btn" href="#download">About the files</a></div>
+        </div>
+        <figure class="countries"><div><img src="img/germany.webp" alt="" width="460" height="460">Germany</div><div><img src="img/canada.webp" alt="" width="460" height="460">Canada</div><div><img src="img/uk.webp" alt="" width="460" height="460">United Kingdom</div><div><img src="img/turkey.webp" alt="" width="460" height="460">Türkiye</div><div><img src="img/netherlands.webp" alt="" width="460" height="460">Netherlands</div><div><img src="img/australia.webp" alt="" width="460" height="460">Australia</div><figcaption>Selected POIs in each country, coloured by group. No borders are drawn: the shapes are the places.</figcaption></figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="facts">
+        <div style="background:#9bd8ee"><strong>15.5M</strong>places in six countries</div>
+        <div style="background:#5fe3a1"><strong>2.1M</strong>found in both maps</div>
+        <div style="background:#ffd05c"><strong>96.4%</strong>of joins right, in a sample checked by hand</div>
+        <div style="background:#ff9466"><strong>154</strong>kinds of place, in 15 groups</div>
+      </div>
+      <section class="row" style="border:0">
+        <h2>How it is made</h2>
+        <ul class="icons">
+          <li><i class="i i-download-simple" aria-hidden="true"></i><span><strong>Read both maps.</strong> OpenStreetMap is made by volunteers and careful about location. Overture knows more businesses.</span></li>
+          <li><i class="i i-arrows-left-right" aria-hidden="true"></i><span><strong>Join with evidence.</strong> Two records are joined if they are close together and share a phone number, a website, an address or a name. The reason is kept with each join.</span></li>
+          <li><i class="i i-gauge" aria-hidden="true"></i><span><strong>Check.</strong> A second program, written separately, checks every file. A sample of joins was also <a href="methods.html#accuracy">checked by hand</a>.</span></li>
+          <li><i class="i i-files" aria-hidden="true"></i><span><strong>Publish.</strong> Two GeoParquet files for each country: the places, and the joins with their evidence.</span></li>
+        </ul>
+        <span></span><p><a href="methods.html">Read the full method</a>, including what it gets wrong.</p>
+      </section>
+      <section class="row" id="download">
+        <h2>The files</h2>
+        <div>
+          <p class="note"><strong>The files are available upon request.</strong> Go to the record on Zenodo, <a href="https://doi.org/10.5281/zenodo.25855846">10.5281/zenodo.25855846</a>, and choose &ldquo;Request access&rdquo;. Please say who you are, what you plan to use the data for, and which countries you need. You can cite the same DOI.</p>
+          <div class="scroll"><table><thead><tr><th></th><th class="num">Places</th><th class="num">In both maps</th><th class="num">Only in OpenStreetMap</th><th class="num">Only in Overture</th><th class="num">Size</th></tr></thead><tbody><tr id="germany"><th>Germany</th><td class="num">4,827,567</td><td class="num">910,632 (18.9%)</td><td class="num">1,407,192</td><td class="num">2,509,743</td><td class="num">524 MB</td></tr><tr id="uk"><th>United Kingdom</th><td class="num">4,072,203</td><td class="num">536,544 (13.2%)</td><td class="num">732,368</td><td class="num">2,803,291</td><td class="num">439 MB</td></tr><tr id="canada"><th>Canada</th><td class="num">2,078,138</td><td class="num">257,509 (12.4%)</td><td class="num">313,483</td><td class="num">1,507,146</td><td class="num">220 MB</td></tr><tr id="turkey"><th>Türkiye</th><td class="num">1,978,427</td><td class="num">92,585 (4.7%)</td><td class="num">237,415</td><td class="num">1,648,427</td><td class="num">201 MB</td></tr><tr id="australia"><th>Australia</th><td class="num">1,772,188</td><td class="num">173,584 (9.8%)</td><td class="num">291,812</td><td class="num">1,306,792</td><td class="num">185 MB</td></tr><tr id="netherlands"><th>Netherlands</th><td class="num">761,707</td><td class="num">158,788 (20.8%)</td><td class="num">162,603</td><td class="num">440,316</td><td class="num">87 MB</td></tr></tbody></table></div>
+          <p>Made from OpenStreetMap as it was on 30 December 2026 and Overture Maps release 2026-12-16.0. Each country is cut to its border.</p>
+          <p>This replaces the first release, from May 2026, which was six datasets, one for each country. We have changed how we join the two maps, to focus on bricks-and-mortar places, and left out sources made up largely of sole traders. <a href="methods.html#first-release">What changed</a>.</p>
+        </div>
+      </section>
+      <section class="row" id="final">
+        <h2>The final update</h2>
+        <div>
+          <p>James Williams has left the University of Nottingham, where AnythingPOI was built, and version 1.0 is its last release. The data won't be updated, so it will slowly go out of date. The code is open, and anyone is welcome to build on it.</p>
+          <p>Thank you to everybody who used AnythingPOI, and to the OpenStreetMap volunteers and the Overture Maps community, whose work it rests on.</p>
+        </div>
+      </section>
+      <section class="row" id="licence">
+        <h2>Licence and credit</h2>
+        <div>
+          <p>The dataset is under the <a href="licences/ODbL-1.0.txt">Open Database Licence (ODbL)</a>, because it is built on OpenStreetMap. You may use it commercially. Credit the sources, and share any public database you make from it under the same licence.</p>
+          <ul>
+            <li>&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL</li>
+            <li>&copy; <a href="https://overturemaps.org/">Overture Maps Foundation</a>, whose places come from Meta, Microsoft, <a href="https://docs.overturemaps.org/attribution/">and others</a>, <a href="licences/CDLA-Permissive-2.0.txt">CDLA Permissive 2.0</a></li>
+            <li>&copy; Foursquare Labs, Inc., through Overture, <a href="licences/Apache-2.0.txt">Apache 2.0</a></li>
+            <li><a href="https://www.alltheplaces.xyz/">AllThePlaces</a>, through Overture, CC0</li>
+          </ul>
+          <p>The <a href="licences/NOTICE.txt">full notice</a> lists every source, and should travel with the data. The code is under the <a href="https://github.com/jwilliamsresearch/anythingpoi/blob/main/LICENSE">MIT licence</a>.</p>
+          <p>It was built at the University of Nottingham, as part of the Leverhulme Centre for Research on Slavery in War. <a href="https://jameswil.com/work/anythingpoi/">Read the story of the project</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>AnythingPOI 1.0, released on 31 December 2026, is the final version. Built by <a href="https://jameswil.com/">James Williams</a> at the University of Nottingham.</p>
+      <p>Data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), &copy; <a href="https://overturemaps.org/">Overture Maps Foundation</a> (CDLA Permissive 2.0), Foursquare (Apache 2.0) and AllThePlaces (CC0). <a href="licences/NOTICE.txt">Full notice</a>. <a href="https://github.com/jwilliamsresearch/anythingpoi">Code on GitHub</a>. No cookies and no tracking.</p>
+      <p>Website and content developed from the author&rsquo;s notes, with support from generative AI tools.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

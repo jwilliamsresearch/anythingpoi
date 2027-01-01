@@ -1,0 +1,271 @@
+{
+ "groups": {
+  "food_drink": {
+   "name": "Food and drink",
+   "color": "#cc2200",
+   "about": "Eat or drink something there",
+   "kinds": [
+    "restaurant",
+    "fast_food",
+    "cafe",
+    "ice_cream",
+    "pub_bar",
+    "brewery_winery",
+    "catering",
+    "other_food"
+   ]
+  },
+  "shops": {
+   "name": "Shops",
+   "color": "#0055aa",
+   "about": "Buy something to take away",
+   "kinds": [
+    "supermarket",
+    "convenience_store",
+    "bakery",
+    "food_shop",
+    "drinks_shop",
+    "tobacco_shop",
+    "clothes_shop",
+    "shoe_shop",
+    "jewellery_shop",
+    "bookshop",
+    "toy_game_shop",
+    "electronics_shop",
+    "furniture_home_shop",
+    "diy_shop",
+    "garden_shop",
+    "florist",
+    "gift_shop",
+    "craft_shop",
+    "stationery_shop",
+    "sports_shop",
+    "bicycle_shop",
+    "music_shop",
+    "pet_shop",
+    "drugstore",
+    "second_hand_shop",
+    "general_store",
+    "shopping_centre",
+    "market",
+    "vehicle_dealer",
+    "vehicle_parts_shop",
+    "other_shop"
+   ]
+  },
+  "health": {
+   "name": "Health",
+   "color": "#cc7700",
+   "about": "Get treatment, medicine or a medical aid, for a person or an animal",
+   "kinds": [
+    "hospital",
+    "doctor",
+    "dentist",
+    "pharmacy",
+    "optician",
+    "therapist",
+    "mental_health",
+    "birth_womens_health",
+    "alternative_medicine",
+    "clinic",
+    "medical_supplies",
+    "vet",
+    "other_health"
+   ]
+  },
+  "personal_care": {
+   "name": "Personal care",
+   "color": "#aa2266",
+   "about": "Have yourself, your family or your pet looked after",
+   "kinds": [
+    "hairdresser",
+    "beauty_salon",
+    "wellness",
+    "pet_care",
+    "child_care",
+    "care_home",
+    "funeral_service",
+    "other_personal_care"
+   ]
+  },
+  "stays": {
+   "name": "Places to stay",
+   "color": "#cc5500",
+   "about": "Sleep there",
+   "kinds": [
+    "hotel",
+    "guest_house",
+    "hostel",
+    "holiday_rental",
+    "campsite",
+    "other_stay"
+   ]
+  },
+  "education": {
+   "name": "Education",
+   "color": "#007777",
+   "about": "Learn or study",
+   "kinds": [
+    "school",
+    "university_college",
+    "training",
+    "library",
+    "research",
+    "other_education"
+   ]
+  },
+  "culture_fun": {
+   "name": "Culture and fun",
+   "color": "#cc1133",
+   "about": "See, watch or play something",
+   "kinds": [
+    "museum",
+    "gallery_art",
+    "theatre_music",
+    "cinema",
+    "nightlife",
+    "gaming",
+    "attraction",
+    "historic_place",
+    "event_venue",
+    "other_culture"
+   ]
+  },
+  "sport_outdoors": {
+   "name": "Sport and outdoors",
+   "color": "#228833",
+   "about": "Exercise, play sport or be outdoors",
+   "kinds": [
+    "gym",
+    "sports_facility",
+    "swimming_pool",
+    "sports_club",
+    "park",
+    "playground",
+    "garden_nature",
+    "marina",
+    "equipment_hire",
+    "other_sport"
+   ]
+  },
+  "transport": {
+   "name": "Transport",
+   "color": "#445566",
+   "about": "Get around, keep a vehicle running or plan a trip",
+   "kinds": [
+    "train_station",
+    "local_transport_stop",
+    "airport",
+    "taxi",
+    "fuel_station",
+    "ev_charging",
+    "parking",
+    "vehicle_repair",
+    "car_wash",
+    "vehicle_hire",
+    "travel_agent",
+    "visitor_information",
+    "other_transport"
+   ]
+  },
+  "public_services": {
+   "name": "Public services",
+   "color": "#4444bb",
+   "about": "Use a service run for everyone",
+   "kinds": [
+    "government",
+    "police_fire",
+    "law_court_prison",
+    "post",
+    "public_toilet",
+    "recycling",
+    "military",
+    "other_public_service"
+   ]
+  },
+  "community": {
+   "name": "Community",
+   "color": "#6633aa",
+   "about": "Worship, remember, meet or find support",
+   "kinds": [
+    "place_of_worship",
+    "cemetery",
+    "community_centre",
+    "social_support",
+    "club_society",
+    "charity_association",
+    "other_community"
+   ]
+  },
+  "money": {
+   "name": "Money",
+   "color": "#007744",
+   "about": "Handle money",
+   "kinds": [
+    "bank",
+    "cash_machine",
+    "currency_exchange",
+    "insurance",
+    "accountant_adviser",
+    "other_money"
+   ]
+  },
+  "trades": {
+   "name": "Trades",
+   "color": "#009955",
+   "about": "Have something built, fixed, cleaned or made",
+   "kinds": [
+    "builder",
+    "electric_plumbing_heating",
+    "painter_decorator",
+    "gardener",
+    "locksmith_security",
+    "repair",
+    "tailor",
+    "laundry",
+    "cleaning",
+    "printing",
+    "other_trade"
+   ]
+  },
+  "offices": {
+   "name": "Offices",
+   "color": "#113388",
+   "about": "Hire knowledge or a business service",
+   "kinds": [
+    "estate_agent",
+    "lawyer_notary",
+    "it_company",
+    "telecoms",
+    "architect_engineer",
+    "design_media",
+    "photographer",
+    "recruitment",
+    "event_services",
+    "coworking",
+    "storage_delivery",
+    "equipment_rental",
+    "other_office"
+   ]
+  },
+  "industry_farming": {
+   "name": "Industry and farming",
+   "color": "#885500",
+   "about": "Nothing, usually: things are grown, made or moved on here",
+   "kinds": [
+    "manufacturer",
+    "wholesaler",
+    "farm",
+    "other_industry"
+   ]
+  },
+  "unsorted": {
+   "name": "Unsorted",
+   "color": "#888888",
+   "about": "No group fits, and it is never guessed",
+   "kinds": [
+    "unsorted"
+   ]
+  }
+ }
+}

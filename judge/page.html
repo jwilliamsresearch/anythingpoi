@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Same place?</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--ink:#15202b;--soft:#5a6875;--line:#d9dfe5;--go:#2343dc}
+@media(prefers-color-scheme:dark){:root{--bg:#11161c;--card:#1a222b;--ink:#eef2f6;--soft:#9fb0bf;--line:#2e3a46;--go:#8ea2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:28px;margin:0 0 4px}p{margin:0 0 12px;color:var(--soft)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:16px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--go);width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.two{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;overflow-wrap:anywhere}.card small{color:var(--soft)}
+.card h2{font-size:22px;line-height:1.25;margin:4px 0 10px}.card div{min-height:1.5em}
+.far{text-align:center;margin:16px 0}a{color:var(--go)}
+.ask{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}button{font:inherit;font-weight:600;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--go)}button.on{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}.nav{display:flex;justify-content:space-between;margin-top:14px}.nav button{padding:8px 14px;font-weight:400}
+</style><main><h1>Are these the same place?</h1>
+<p>Say yes if somebody going to one would arrive at the other. A café inside a hotel is a different place from the hotel. Use the map if you need to. Keys: Y, N, U, and the arrows.</p>
+<div class="bar"><i id="bar"></i></div><p id="count"></p><div id="body" aria-live="polite"></div></main>
+<script>
+let P=[],A={},i=0;const $=x=>document.getElementById(x);
+const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
+const card=(who,n,k,ad,s)=>{const c=el('div',null,'card');c.append(el('small',who),el('h2',n),el('div',k.replace(/_/g,' ')),el('div',ad||'No address'),el('div',s||'No website'));return c};
+const link=(t,h)=>{const a=el('a',t);a.href=h;a.target='_blank';a.rel='noopener noreferrer';return a};
+function show(){const n=Object.keys(A).length;$('bar').style.width=100*n/P.length+'%';$('count').textContent=`${n} of ${P.length} answered. They're saved as you go, so you can stop whenever you like.`;
+const b=$('body');b.replaceChildren();if(i>=P.length){b.append(el('h2',n>=P.length?'All done. Thank you!':'That was the last one.'));const s=el('button','Go to the first unanswered');s.onclick=next;if(n<P.length)b.append(s);return}
+const p=P[i],t=el('div',null,'two');t.append(card('OpenStreetMap',p.a,p.kind_a,p.addr_a,p.site_a),card('Overture Maps',p.b,p.kind_b,p.addr_b,p.site_b));
+const f=el('p',`${p.country}. The two points are ${Math.round(p.metres)} metres apart. `,'far');f.append(link('OpenStreetMap record',`https://www.openstreetmap.org/${p.osm_id}`),' · ',link('Overture point on a map',`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=19/${p.lat}/${p.lon}`));
+const q=el('div',null,'ask');for(const [v,x] of [['yes','Yes, the same'],['no','No, different'],['unsure',"Can't tell"]]){const z=el('button',x);if(A[i]===v)z.className='on';z.onclick=()=>say(v);q.append(z)}
+const m=el('div',null,'nav'),back=el('button','Back'),on=el('button','Skip');back.disabled=!i;back.onclick=()=>{i--;show()};on.onclick=()=>{i++;show()};m.append(back,on);b.append(t,f,q,m)}
+function next(){i=P.findIndex((_,k)=>!A[k]);if(i<0)i=P.length;show()}
+let busy=false;async function say(v){if(busy||i>=P.length)return;busy=true;try{const r=await fetch('/',{method:'POST',body:JSON.stringify({i,answer:v})});if(!r.ok)throw 0;A[i]=v;i++;show()}catch{$('count').textContent="That answer wasn't saved. Is the server on? Try again."}busy=false}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='y')say('yes');else if(k==='n')say('no');else if(k==='u')say('unsure');else if(k==='arrowleft'&&i){i--;show()}else if(k==='arrowright'&&i<P.length){i++;show()}});
+fetch('/data').then(r=>r.json()).then(d=>{P=d.pairs;A=d.answers;next()});
+</script></html>

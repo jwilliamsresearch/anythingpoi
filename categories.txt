@@ -1,0 +1,203 @@
+# AnythingPOI categories, version 1
+#
+# THE RULE: a place is sorted by what you go there to do. Not by who runs it, or what the building is.
+#
+# 1. Each group answers one question, "What do you go there for?". The answer is written beside it.
+# 2. A place gets one kind: its main purpose. A bakery with two tables is still a bakery, because most people take
+#    the bread away. A pharmacy is under health, because people go there for medicine and not to shop.
+# 3. A kind exists only if BOTH sources can tell it apart. If only one can, the same cafe would be sorted
+#    differently depending on which map it came from, and the two maps couldn't be compared.
+# 4. Each group has one "other_" kind, for places that clearly belong to the group but to none of its kinds.
+#    A place that fits no group is "unsorted". It is never guessed.
+# Rules 3 and 4 are checked by the tests in src/kinds.rs.
+#
+# HOW TO READ IT:  kind | OpenStreetMap tags | Overture categories
+# OpenStreetMap: an exact tag beats key=*. If a place has several tags, the kind listed first in this file wins.
+# Overture: the most specific category listed here wins.
+
+[food_drink] Eat or drink something there
+restaurant | amenity=restaurant | restaurant
+fast_food | amenity=fast_food amenity=food_court | fast_food_restaurant food_truck_stand friterie sandwich_shop doner_kebab_restaurant burger_restaurant chicken_restaurant food_court pizza_delivery_service food_delivery_service
+cafe | amenity=cafe shop=coffee shop=tea | casual_eatery non_alcoholic_beverage_venue
+ice_cream | amenity=ice_cream shop=ice_cream | dessert_shop
+pub_bar | amenity=pub amenity=bar amenity=biergarten | alcoholic_beverage_venue gastropub
+brewery_winery | craft=brewery craft=winery craft=distillery | brewery winery distillery
+catering | craft=caterer | caterer food_service
+other_food | | food_and_drink
+
+[shops] Buy something to take away
+supermarket | shop=supermarket | grocery_store
+convenience_store | shop=convenience shop=kiosk shop=newsagent | convenience_store kiosk newspaper_and_magazines_store
+bakery | shop=bakery shop=pastry craft=bakery | bakery patisserie_cake_shop
+food_shop | shop=butcher shop=greengrocer shop=seafood shop=deli shop=cheese shop=confectionery shop=chocolate shop=farm shop=frozen_food shop=spices shop=health_food shop=nuts shop=dairy shop=food | food_and_beverage_store candy_store delicatessen greengrocer
+drinks_shop | shop=alcohol shop=wine shop=beverages | beer_wine_spirits_store liquor_store
+tobacco_shop | shop=tobacco shop=e-cigarette | tobacco_shop smoke_and_vape_store
+clothes_shop | shop=clothes shop=boutique shop=fashion shop=fashion_accessories shop=bag shop=leather shop=baby_goods | fashion_and_apparel_store
+shoe_shop | shop=shoes | shoe_store
+jewellery_shop | shop=jewelry shop=watches | jewelry_store
+bookshop | shop=books shop=music shop=video | books_music_and_video_store
+toy_game_shop | shop=toys shop=games shop=video_games shop=model | toys_and_games_store video_game_store hobby_shop
+electronics_shop | shop=electronics shop=computer shop=mobile_phone shop=hifi shop=appliance shop=camera shop=photo | electronics_store appliance_store
+furniture_home_shop | shop=furniture shop=interior_decoration shop=kitchen shop=bed shop=houseware shop=carpet shop=curtain shop=lighting shop=household_linen shop=bathroom_furnishing shop=flooring shop=tiles shop=antiques shop=frame | hardware_home_and_garden_store antique_store framing_store
+diy_shop | shop=doityourself shop=hardware shop=paint shop=trade shop=building_materials shop=electrical shop=glaziery | building_supply_store hardware_store home_improvement_store paint_store electrical_supply_store
+garden_shop | shop=garden_centre shop=agrarian | nursery_and_gardening_store
+florist | shop=florist | florist
+gift_shop | shop=gift shop=party | flowers_and_gifts_store souvenir_store party_supply_store
+craft_shop | shop=craft shop=sewing shop=fabric shop=art shop=wool | arts_crafts_and_hobby_store
+stationery_shop | shop=stationery | office_supply_store
+sports_shop | shop=sports shop=outdoor shop=fishing shop=hunting | sporting_goods_store
+bicycle_shop | shop=bicycle | bike_store bike_repair_maintenance
+music_shop | shop=musical_instrument | musical_instrument_and_pro_audio_store
+pet_shop | shop=pet | animal_and_pet_store
+drugstore | shop=chemist shop=cosmetics shop=perfumery shop=hairdresser_supply | personal_care_and_beauty_store drugstore
+second_hand_shop | shop=second_hand shop=charity shop=pawnbroker | second_hand_store
+general_store | shop=department_store shop=variety_store shop=general | department_store discount_store warehouse_club_store
+shopping_centre | shop=mall | shopping_mall
+market | amenity=marketplace | market
+vehicle_dealer | shop=car shop=motorcycle shop=caravan shop=boat shop=truck shop=trailer shop=scooter | vehicle_dealer
+vehicle_parts_shop | shop=car_parts shop=tyres shop=motorcycle_parts | vehicle_parts_store tire_shop
+other_shop | shop=* | shopping specialty_store
+
+[health] Get treatment, medicine or a medical aid, for a person or an animal
+hospital | amenity=hospital healthcare=hospital | hospital emergency_or_urgent_care_facility
+doctor | amenity=doctors healthcare=doctor | doctors_office primary_care_or_general_clinic pediatric_clinic
+dentist | amenity=dentist healthcare=dentist | dental_clinic
+pharmacy | amenity=pharmacy healthcare=pharmacy | pharmacy_and_drug_store
+optician | shop=optician | eyewear_store vision_or_eye_care_clinic
+therapist | healthcare=physiotherapist healthcare=occupational_therapist healthcare=speech_therapist healthcare=podiatrist | physical_medicine_and_rehabilitation podiatry osteopathic_medicine chiropractic
+mental_health | healthcare=psychotherapist healthcare=counselling | behavioral_or_mental_health_clinic
+birth_womens_health | healthcare=midwife healthcare=birthing_centre | reproductive_perinatal_and_womens_care
+alternative_medicine | healthcare=alternative | complementary_and_alternative_medicine
+clinic | amenity=clinic healthcare=clinic healthcare=centre healthcare=* | outpatient_care_facility specialized_medical_facility
+medical_supplies | shop=medical_supply shop=hearing_aids | medical_supply_store
+vet | amenity=veterinary | veterinary_care
+other_health | | health_care medical_service
+
+[personal_care] Have yourself, your family or your pet looked after
+hairdresser | shop=hairdresser | hair_salon barber
+beauty_salon | shop=beauty shop=tattoo leisure=tanning_salon | personal_or_beauty_service
+wellness | shop=massage leisure=sauna | wellness_service
+pet_care | shop=pet_grooming amenity=animal_boarding amenity=animal_shelter | animal_or_pet_service
+child_care | amenity=childcare amenity=kindergarten | child_care_and_day_care preschool
+care_home | amenity=nursing_home | senior_living_facility
+funeral_service | shop=funeral_directors amenity=crematorium amenity=funeral_hall | funeral_service
+other_personal_care | | lifestyle_services family_service
+
+[stays] Sleep there
+hotel | tourism=hotel tourism=motel | hotel resort
+guest_house | tourism=guest_house | bed_and_breakfast
+hostel | tourism=hostel | hostel
+holiday_rental | tourism=apartment tourism=chalet leisure=resort | private_lodging cabin cottage lodge service_apartment
+campsite | tourism=camp_site tourism=caravan_site | campground rv_park
+other_stay | tourism=wilderness_hut tourism=alpine_hut | lodging
+
+[education] Learn or study
+school | amenity=school | school place_of_learning
+university_college | amenity=university amenity=college | college_university
+training | amenity=driving_school amenity=language_school amenity=music_school amenity=prep_school amenity=training amenity=dancing_school | specialty_school educational_service adult_education_center
+library | amenity=library amenity=public_bookcase | library
+research | amenity=research_institute office=research | research_institute
+other_education | office=educational_institution | education educational_facility
+
+[culture_fun] See, watch or play something
+museum | tourism=museum | museum
+gallery_art | tourism=gallery tourism=artwork | arts_and_crafts_space
+theatre_music | amenity=theatre amenity=music_venue amenity=arts_centre | performing_arts_venue
+cinema | amenity=cinema | movie_theater
+nightlife | amenity=nightclub amenity=stripclub amenity=brothel leisure=dance | nightlife_venue
+gaming | amenity=casino amenity=gambling shop=lottery shop=bookmaker leisure=amusement_arcade leisure=escape_game leisure=bowling_alley leisure=adult_gaming_centre | gaming_venue bowling_alley
+attraction | tourism=theme_park tourism=zoo tourism=aquarium tourism=attraction leisure=water_park leisure=miniature_golf | amusement_attraction animal_attraction miniature_golf_course
+historic_place | historic=* man_made=windmill man_made=lighthouse | historic_site memorial_site
+event_venue | amenity=events_venue amenity=conference_centre amenity=exhibition_centre | event_venue festival_venue
+other_culture | | arts_and_entertainment cultural_center geographic_entities built_feature
+
+[sport_outdoors] Exercise, play sport or be outdoors
+gym | leisure=fitness_centre | gym fitness_studio fitness_trainer dance_studio
+sports_facility | leisure=sports_centre leisure=sports_hall leisure=stadium leisure=pitch leisure=track leisure=ice_rink leisure=golf_course leisure=horse_riding leisure=fitness_station leisure=disc_golf_course amenity=dojo amenity=stables | sport_or_fitness_facility stadium_arena
+swimming_pool | leisure=swimming_pool leisure=swimming_area | swimming_pool
+sports_club | club=sport | sport_or_recreation_club sport_team sport_league
+park | leisure=park leisure=dog_park | park
+playground | leisure=playground leisure=indoor_play | playground
+garden_nature | leisure=garden leisure=nature_reserve leisure=bird_hide tourism=viewpoint tourism=picnic_site | garden land_feature water_feature recreational_trail_or_path
+marina | leisure=marina | marina
+equipment_hire | amenity=bicycle_rental amenity=boat_rental | recreational_equipment_rental
+other_sport | | sports_and_recreation
+
+[transport] Get around, keep a vehicle running or plan a trip
+train_station | railway=station railway=halt | train_station rail_facility_or_service
+local_transport_stop | highway=bus_stop railway=tram_stop amenity=bus_station amenity=ferry_terminal | public_transit_facility_or_service
+airport | aeroway=aerodrome aeroway=terminal aeroway=heliport | air_transport_facility_or_service
+taxi | amenity=taxi | taxi_or_ride_share_service
+fuel_station | amenity=fuel | fueling_station
+ev_charging | amenity=charging_station | ev_charging_station
+parking | amenity=parking amenity=bicycle_parking amenity=motorcycle_parking | parking
+vehicle_repair | shop=car_repair shop=motorcycle_repair amenity=vehicle_inspection | vehicle_service
+car_wash | amenity=car_wash | car_wash auto_detailing
+vehicle_hire | amenity=car_rental amenity=car_sharing | vehicle_rental_service car_sharing
+travel_agent | shop=travel_agency | travel_service
+visitor_information | information=office information=visitor_centre | visitor_center
+other_transport | highway=services highway=rest_area | travel_and_transportation ground_transport_facility_or_service
+
+[public_services] Use a service run for everyone
+government | amenity=townhall office=government office=diplomatic amenity=embassy | government_office
+police_fire | amenity=police amenity=fire_station emergency=ambulance_station | public_safety_service ambulance_or_ems_service
+law_court_prison | amenity=courthouse amenity=prison | courthouse jail_or_prison
+post | amenity=post_office amenity=post_depot amenity=parcel_locker | post_office package_locker
+public_toilet | amenity=toilets | public_restroom
+recycling | amenity=recycling | recycling_center garbage_collection_service
+military | military=* | military_site
+other_public_service | | public_utility public_facility
+
+[community] Worship, remember, meet or find support
+place_of_worship | amenity=place_of_worship amenity=monastery | place_of_worship
+cemetery | landuse=cemetery amenity=grave_yard | cemetery
+community_centre | amenity=community_centre amenity=social_centre leisure=hackerspace | community_center civic_center
+social_support | amenity=social_facility amenity=food_bank | social_or_community_service
+club_society | club=* | social_club
+charity_association | office=association office=ngo office=foundation office=charity office=political_party office=religion office=union | civic_organization religious_organization
+other_community | | community_and_government
+
+[money] Handle money
+bank | amenity=bank | bank_or_credit_union
+cash_machine | amenity=atm | atm
+currency_exchange | amenity=bureau_de_change amenity=money_transfer shop=money_lender | money_transfer_service
+insurance | office=insurance | insurance_agency health_insurance_office
+accountant_adviser | office=accountant office=tax_advisor office=financial office=financial_advisor | accountant tax_service financial_advising bookkeeper
+other_money | | financial_service
+
+[trades] Have something built, fixed, cleaned or made
+builder | craft=builder craft=carpenter craft=roofer craft=plasterer craft=tiler craft=stonemason office=construction_company | building_or_construction_service contractor carpenter ceiling_and_roofing_repair_and_service masonry_concrete stucco_service tiling
+electric_plumbing_heating | craft=electrician craft=plumber craft=hvac | electrician plumbing hvac_service
+painter_decorator | craft=painter craft=upholsterer craft=floorer | painting interior_design furniture_reupholstery
+gardener | craft=gardener | landscaping
+locksmith_security | shop=locksmith craft=locksmith shop=security office=security | key_and_locksmith security_service security_systems
+repair | shop=repair craft=electronics_repair craft=shoemaker shop=shoe_repair craft=key_cutter | mobile_phone_repair it_service_and_computer_repair shoe_repair appliance_repair_service
+tailor | craft=tailor craft=dressmaker shop=tailor | sewing_and_alterations
+laundry | shop=laundry shop=dry_cleaning | laundry_service
+cleaning | craft=cleaning | cleaning_service home_cleaning window_washing
+printing | shop=copyshop craft=printer shop=printing | printing_service
+other_trade | craft=* | home_service
+
+[offices] Hire knowledge or a business service
+estate_agent | office=estate_agent office=property_management | real_estate_service
+lawyer_notary | office=lawyer office=notary | legal_service
+it_company | office=it | information_technology_company technical_service web_designer
+telecoms | office=telecommunication | telecommunications_service telecommunications_company
+architect_engineer | office=architect office=engineer office=surveyor | architect architectural_designer engineering_service civil_engineer structural_engineer
+design_media | office=newspaper office=publisher office=advertising_agency office=graphic_design amenity=studio | design_service media_service advertising_agency marketing_agency internet_marketing_service
+photographer | craft=photographer | photography_service
+recruitment | office=employment_agency | employment_agency b2b_human_resource_service
+event_services | office=event_management | event_or_party_service
+coworking | amenity=coworking_space office=coworking | coworking_space
+storage_delivery | shop=storage_rental office=courier office=logistics office=moving_company | storage_facility shipping_or_delivery_service mover b2b_transportation_and_storage_service
+equipment_rental | shop=rental shop=tool_hire | rental_service
+other_office | office=* | services_and_business professional_service corporate_or_business_office environmental_or_ecological_service housing_or_property_service
+
+[industry_farming] Nothing, usually: things are grown, made or moved on here
+manufacturer | man_made=works craft=metal_construction | manufacturer industrial_facility_or_service
+wholesaler | shop=wholesale | wholesaler supplier_or_distributor
+farm | landuse=farmyard place=farm | agricultural_service b2b_agriculture_service
+other_industry | | b2b_service
+
+[skip] Named things that are not places to visit or use. They are left out
+skip | tourism=information amenity=bench amenity=waste_basket amenity=parking_space amenity=parking_entrance amenity=shelter amenity=hunting_stand amenity=clock amenity=telephone amenity=post_box amenity=vending_machine amenity=drinking_water amenity=loading_dock amenity=grit_bin shop=vacant shop=no tourism=camp_pitch leisure=picnic_table leisure=slipway leisure=schoolyard leisure=outdoor_seating office=vacant historic=boundary_stone military=trench military=bunker military=danger_area |

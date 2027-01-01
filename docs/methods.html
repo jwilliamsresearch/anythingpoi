@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How AnythingPOI joins OpenStreetMap and Overture Maps</title>
+  <meta name="description" content="How AnythingPOI 1.0 joins OpenStreetMap and Overture Maps: the five rules, how it was checked, what it leaves out to protect people, and its known limits.">
+  <link rel="canonical" href="https://jwilliamsresearch.github.io/anythingpoi/methods.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta property="og:title" content="How AnythingPOI joins OpenStreetMap and Overture Maps">
+  <meta property="og:description" content="How AnythingPOI 1.0 joins OpenStreetMap and Overture Maps: the five rules, how it was checked, what it leaves out to protect people, and its known limits.">
+  <meta property="og:url" content="https://jwilliamsresearch.github.io/anythingpoi/methods.html">
+  <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="28" height="28">AnythingPOI</a>
+    <a href="index.html">About</a>
+    <a href="explore.html">Map</a>
+    <a href="methods.html" aria-current=page>Method</a>
+    <a href="taxonomy.html">Categories</a>
+    <a href="index.html#download">Files</a>
+  </header>
+  <main>
+    <div class="field"><div class="wrap"><h1>Method</h1><p>How two maps of the same places become one, and what that gets wrong.</p></div></div>
+    <div class="wrap">
+      <section class="row"><h2>Reading the maps</h2><div>
+        <p><strong>OpenStreetMap</strong> files come from <a href="https://download.geofabrik.de/">Geofabrik</a>, as they were on 30 December 2026. <strong>Overture</strong> places are from release 2026-12-16.0.</p>
+        <p>Each country is cut to its border. Places that have closed are left out, and so are things nobody visits, such as benches and parking spaces.</p></div></section>
+      <section class="row"><h2>Joining</h2><div>
+        <p>Two records are joined if they are close together and one of these holds. They are tried in this order.</p>
+        <ol><li><strong>Phone:</strong> the same number, within 150 metres, and names that have something in common</li><li><strong>Website:</strong> the same website of their own, within 150 metres, and related names</li><li><strong>Address:</strong> the same address, within 150 metres, and names that agree</li><li><strong>Same name:</strong> the same name, within 100 metres</li><li><strong>Similar name:</strong> much the same name, within 50 metres, and the same group</li></ol>
+        <p>Each record is used once, and the strongest pairs go first. If both maps have a value, OpenStreetMap's is kept and Overture fills the gaps. An address is never mixed from both. An Overture place that looks like a repeat of another is kept, and marked.</p></div></section>
+      <section class="row" id="accuracy"><h2>How good it is</h2><div>
+        <p><strong>Checked by hand.</strong> The author checked a random sample of 200 joins from Australia, the Netherlands and Türkiye, without being shown which pairs the program had joined. Of the 196 that could be decided, 189 were the same place: 96.4%, with a likely range of 93% to 98%. Of 50 close calls that the program had left apart, 30 of the 47 that could be decided were the same place. So joins can mostly be trusted, but some places are listed twice.</p>
+        <p><strong>Tested on all six countries.</strong> In the first test, one map is moved 2 km, so every join that is still made is a mistake. In the second, phone numbers are hidden, to see how many of the pairs known by phone are still found.</p>
+        <div class="scroll"><table><thead><tr><th></th><th class="num">Joins when moved 2 km</th><th class="num">Real joins</th><th class="num">Known pairs found without phones</th></tr></thead><tbody><tr><th>Germany</th><td class="num">299</td><td class="num">910,632</td><td class="num">81%</td></tr><tr><th>United Kingdom</th><td class="num">375</td><td class="num">536,544</td><td class="num">86%</td></tr><tr><th>Canada</th><td class="num">269</td><td class="num">257,509</td><td class="num">86%</td></tr><tr><th>Türkiye</th><td class="num">215</td><td class="num">92,585</td><td class="num">73%</td></tr><tr><th>Australia</th><td class="num">66</td><td class="num">173,584</td><td class="num">84%</td></tr><tr><th>Netherlands</th><td class="num">42</td><td class="num">158,788</td><td class="num">89%</td></tr></tbody></table></div></div></section>
+      <section class="row" id="privacy"><h2>Personal information</h2><div>
+        <ul><li>Mobile numbers, email addresses and social media pages are left out, including those typed into names, streets and opening hours.</li>
+        <li>Places found only in company registers are left out, as a registered address is often somebody's home.</li>
+        <li>Trades, offices, personal care, health, industry and farming places that only Overture lists are left out if they have no landline or freephone number and no website.</li></ul>
+        <p>This can't catch everything, as some businesses are named after a person. To have a place removed, <a href="https://github.com/jwilliamsresearch/anythingpoi/issues">open an issue</a>.</p></div></section>
+      <section class="row"><h2>Files</h2><div>
+        <p>Each country has two <strong>GeoParquet</strong> files: one row for each place, and one row for each join, with the evidence. They open in DuckDB, GeoPandas, QGIS and R.</p></div></section>
+      <section class="row"><h2>What to watch for</h2><div>
+        <ul><li><strong>Places only in Overture are the least certain.</strong> For the most reliable, use those found in both maps.</li>
+        <li><strong>Türkiye is the weakest.</strong> Only a fifth of its joins rest on a phone number, website or address. The rest rest on names.</li>
+        <li><strong>It isn't complete.</strong> A place missing here may still exist, and one listed here may have closed.</li>
+        <li><strong>Every place is a point</strong>, even a large park.</li></ul></div></section>
+      <section class="row" id="first-release"><h2>The first release</h2><div>
+        <span id="scoring"></span><p>AnythingPOI first came out in May 2026 as six datasets, one for each country. <a href="https://doi.org/10.5281/zenodo.25855846">Version 1.0</a> replaces them. The program is new, written in Rust, and so are the categories. Countries are cut to their borders, where the first release covered a rectangle around each.</p></div></section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>AnythingPOI 1.0, released on 31 December 2026, is the final version. Built by <a href="https://jameswil.com/">James Williams</a> at the University of Nottingham.</p>
+      <p>Data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), &copy; <a href="https://overturemaps.org/">Overture Maps Foundation</a> (CDLA Permissive 2.0), Foursquare (Apache 2.0) and AllThePlaces (CC0). <a href="licences/NOTICE.txt">Full notice</a>. <a href="https://github.com/jwilliamsresearch/anythingpoi">Code on GitHub</a>. No cookies and no tracking.</p>
+      <p>Website and content developed from the author&rsquo;s notes, with support from generative AI tools.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+[package]
+name = "anythingpoi"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Joins OpenStreetMap and Overture Maps places, and records why each pair was joined."
+
+[dependencies]
+anyhow = "1"
+arrow = { version = "*", default-features = false }
+parquet = { version = "*", default-features = false, features = ["arrow", "zstd", "snap"] }
+osmpbf = "*"
+geo = "*"
+deunicode = "1"
+strsim = "*"
+rayon = "1"
+sha2 = "0.10"
+serde_json = "1"
+
+[dev-dependencies]
+phonenumber = "0.3.10"
+
+[profile.release]
+debug = 1

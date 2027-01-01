@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnythingPOI map: selected POIs in six countries</title>
+  <meta name="description" content="See selected POIs from AnythingPOI on a map of six countries. Filter by category and by source.">
+  <link rel="canonical" href="https://jwilliamsresearch.github.io/anythingpoi/explore.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta property="og:title" content="AnythingPOI map: selected POIs in six countries">
+  <meta property="og:description" content="See selected POIs from AnythingPOI on a map of six countries. Filter by category and by source.">
+  <meta property="og:url" content="https://jwilliamsresearch.github.io/anythingpoi/explore.html">
+  <link rel="stylesheet" href="shared/map/maplibre-gl.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+
+<body class="map-page">
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="28" height="28">AnythingPOI</a>
+    <a href="index.html">About</a>
+    <a href="explore.html" aria-current=page>Map</a>
+    <a href="methods.html">Method</a>
+    <a href="taxonomy.html">Categories</a>
+    <a href="index.html#download">Files</a>
+  </header>
+  <main class="explore">
+    <div id="map" aria-label="Map of places"></div>
+    <aside class="panel">
+      <div><label for="region"><strong>Country</strong></label><select id="region"></select></div>
+      <div><label for="source"><strong>Found in</strong></label><select id="source"><option value="">Either map</option><option value="both">Both maps</option><option value="osm">Only OpenStreetMap</option><option value="overture">Only Overture</option></select></div>
+      <label class="check"><input type="checkbox" id="by-source"> Colour by map</label>
+      <label class="check"><input type="checkbox" id="viz-dark"> Dark map</label>
+      <div><strong>Categories</strong> <button id="reset-cats-btn">Show all</button><div id="cat-tree"></div></div>
+      <p class="small" role="status"><span id="stat-count">0</span> places in view. The map shows selected POIs. <a href="index.html#download">About the full dataset</a>.</p>
+    </aside>
+  </main>
+  <script type="module" src="map.js"></script>
+</body>
+
+</html>
