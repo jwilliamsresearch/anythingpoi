@@ -11,7 +11,7 @@
 
 **[Website](https://jwilliamsresearch.github.io/anythingpoi/)** · [Map](https://jwilliamsresearch.github.io/anythingpoi/explore.html) · [Method](https://jwilliamsresearch.github.io/anythingpoi/methods.html) · [About the project](https://jameswil.com/work/anythingpoi/)
 
-> **This is the final update.** James Williams has left the University of Nottingham, where AnythingPOI was built, and version 1.0 is its last release. The data won't be updated, so it will slowly go out of date. The code is open, and anyone is welcome to build on it.
+> **This is the final update.** AnythingPOI was built at the University of Nottingham, which James Williams has since left. This was a brief return to the project, to fix some issues and release the final dataset. Version 1.0 is its last release. The data won't be updated, so it will slowly go out of date. The code is open, and anyone is welcome to build on it.
 >
 > Thank you to everybody who used AnythingPOI, and to the OpenStreetMap volunteers and the Overture Maps community, whose work it rests on.
 
